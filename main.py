@@ -1,5 +1,5 @@
 # This example requires the 'message_content' intent.
-
+#https://discordpy.readthedocs.io/en/stable/intro.html#prerequisites
 import discord
 
 intents = discord.Intents.default()

@@ -1,4 +1,5 @@
 Phase 0 - VC beitreten
+	0. Slash Command joinDbg hinzufügen bei dem Bot einem Voice Channel der als Argument angegeben ist joined
 	1. Der Bot kann einem Voice Channel beitreten
 	2. Der Bot kann in dem Voice Channel einen Sound abspielen
 	3. Nach dem abspielen des sounds verlässt der Bot den VC automatisch
@@ -9,7 +10,7 @@ Phase 1 - VC mit Bedingungen
 	2. Der Bot tritt einem belegten VC nur bei, wenn er in den
 		letzten 5 Minuten noch nicht im Channel war
 
-Phase 2 - Slash Commands
+Phase 2 - Weitere Slash Commands
 	1. /setCooldown x [minutes] - wartezeit für bot einstellen
 		if set to 5, bot will always wait 5 minutes between joining
 		again
