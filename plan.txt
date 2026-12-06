@@ -35,3 +35,7 @@ Phase X - Auf Git veröffentlichen
 	3. berechtigungen auflisten
 	...
 	
+
+
+Links:
+	https://discordpy.readthedocs.io/en/stable/ext/tasks/index.html
