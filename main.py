@@ -40,5 +40,6 @@ async def on_message(message):
 async def joinDbg(ctx, arg):
     await ctx.send("I will join voice channel {vc_name} now!".format(vc_name=arg))
 
-client.run('MTU3OTIwODI0MTc2MDY5ODUzOA.GrF4gF.NBkBCmMi_A4UdkUm7q0zysWeaPTKw-J2OQgWkU')
+client.run(DISCORD_TOKEN)
+
 
