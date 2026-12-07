@@ -1,10 +1,12 @@
 # This example requires the 'message_content' intent.
-#https://discordpy.readthedocs.io/en/stable/intro.html#prerequisites
+# https://discordpy.readthedocs.io/en/stable/intro.html#prerequisites
+
 import discord
-from discord.ext import commands
 import logging
-from dotenv import load_dotenv
 import os
+
+from dotenv import load_dotenv
+from discord.ext import commands
 
 load_dotenv()
 token = os.getenv('DISCORD_TOKEN')
