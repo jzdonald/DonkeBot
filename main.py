@@ -1,7 +1,7 @@
 # This example requires the 'message_content' intent.
 # https://discordpy.readthedocs.io/en/stable/intro.html#prerequisites
 FFMPEG_PATH="/usr/bin/ffmpeg"
-AUDIO_PATH="./media/ape_sound.mp3"
+AUDIO_PATH="./media/Monkebot.wav"
 GUILD_ID=""
 import discord
 from discord import app_commands
@@ -61,7 +61,6 @@ async def on_message(message):
 async def hello(ctx):
     await ctx.send(f"Hello {ctx.author.mention} uh-uh ah-uh")
     
-
 @bot.tree.command(name="play", description="Join vc to test ape sound")
 @app_commands.describe(target_vc="voice channel to join")
 async def play(interaction: discord.Interaction, target_vc: str):
@@ -70,7 +69,7 @@ async def play(interaction: discord.Interaction, target_vc: str):
     # so we need to announce that discord w this command
     await interaction.response.defer()
     
-    voice_channel = interaciton.user.voice.channel
+    voice_channel = interaction.user.voice.channel
     
     if voice_channel is None:
         await interaction.followup.send("You must be in a voice channel to test this!")
@@ -85,10 +84,14 @@ async def play(interaction: discord.Interaction, target_vc: str):
         # if bot is connected, make sure that the user that send the cmd is in the same channel
         await voice_client.move_to(voice_channel)
     
+    
+    source = discord.FFmpegOpusAudio(AUDIO_PATH,executable=FFMPEG_PATH, bitrate=96)
     # load audio source
     source = discord.FFmpegOpusAudio(AUDIO_PATH, **ffmpeg_options, executable=FFMPEG_PATH)
     
     voice_client.play(source)
+    
+    
     
     
     
