@@ -1,0 +1,14 @@
+# How to install
+1. clone repository ′git clone ...′
+2. create .venv ′′
+3. get discord.py module ′′
+4. download ffmpeg https://ffmpeg.org/download.html
+5. create .env with discord token ′echo DISCORD_TOKEN=\"YOUR_TOKEN\" > .env′
+6. add ′print(message.guild.id)′ to ′on_message′, run bot once, let someone type a message into a channel the bot is on, and then save the guild_id that is pasted into the terminal the bot process runs in, inside .env as GUILD_ID=YOUR_GUILD_ID
+7. run bot with `python3 main.py`
+8. You can get the original MonkeBot sound from https://www.youtube.com/watch?v=MCnNvcozNGI
+
+
+
+# TODO
+- make bot work without guild_id being hardcoded
