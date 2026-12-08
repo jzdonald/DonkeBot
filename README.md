@@ -10,5 +10,8 @@
 
 
 
-# TODO
+# TODO and problems
+- /play command does not appear on server
+- how do guild_id work and how to properly sync slash commands?
+- check https://youtu.be/QnvvEGfgXHI?si=RScsIghyEJd8X-MV&t=2985 tutorial again
 - make bot work without guild_id being hardcoded
