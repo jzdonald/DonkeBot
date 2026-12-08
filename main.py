@@ -1,7 +1,10 @@
 # This example requires the 'message_content' intent.
 # https://discordpy.readthedocs.io/en/stable/intro.html#prerequisites
-
+FFMPEG_PATH="/usr/bin/ffmpeg"
+AUDIO_PATH="./media/ape_sound.mp3"
+GUILD_ID=""
 import discord
+from discord import app_commands
 import logging
 import os
 
@@ -10,6 +13,7 @@ from discord.ext import commands
 
 load_dotenv()
 token = os.getenv('DISCORD_TOKEN')
+GUILD_ID=os.getenv('GUILD_ID')
 
 handler= logging.FileHandler(filename='./logs/discord.log', encoding='utf-8', mode='w')
 intents = discord.Intents.default()
@@ -21,17 +25,28 @@ bot = commands.Bot(command_prefix='$', intents=intents)
 async def on_ready():
     # do stuff when bot is online
     print(f'We have logged in as {bot.user.name}')
+    print(f"My Guild ID is {GUILD_ID}")
+    
+    
+    # following is only for test purposes:
+    # save guild the bot is on
+    my_guild = discord.Object(id=GUILD_ID)
+    
+    # sync slash commands so they come available on the server
+    await bot.tree.sync(guild=my_guild)
+
 @bot.event
 async def on_member_join(member):
     # send welcome message to new member
     await member.send("Welcome to the server uh-uh ah-ah")
 @bot.event
 async def on_message(message):
+    print(message.guild.id)
     if message.author == bot.user:
         # we don't want to reply to ourselves 
         # except our ape bot is by chance schizophrenic
         return
-        
+    
     if "banana" in message.content.lower():
         await message.channel.send(f"Have I heard banana, {message.author.mention}? uh-uh ah-ah") 
         
@@ -45,6 +60,37 @@ async def on_message(message):
 @bot.command()
 async def hello(ctx):
     await ctx.send(f"Hello {ctx.author.mention} uh-uh ah-uh")
+    
+
+@bot.tree.command(name="play", description="Join vc to test ape sound")
+@app_commands.describe(target_vc="voice channel to join")
+async def play(interaction: discord.Interaction, target_vc: str):
+    # normally bot actions should be done with in 3 seconds
+    # joining the vc and playing a sound might take longer
+    # so we need to announce that discord w this command
+    await interaction.response.defer()
+    
+    voice_channel = interaciton.user.voice.channel
+    
+    if voice_channel is None:
+        await interaction.followup.send("You must be in a voice channel to test this!")
+        return
+    
+    voice_client = interaction.guild.voice_client    
+    
+    if voice_client is None:
+        # bot is not in a voice channel yet, so let it join
+        voice_client = await voice_channel.connect()
+    elif voice_channel != voice_client.channel:
+        # if bot is connected, make sure that the user that send the cmd is in the same channel
+        await voice_client.move_to(voice_channel)
+    
+    # load audio source
+    source = discord.FFmpegOpusAudio(AUDIO_PATH, **ffmpeg_options, executable=FFMPEG_PATH)
+    
+    voice_client.play(source)
+    
+    
     
 bot.run(token, log_handler=handler, log_level=logging.DEBUG)
 
