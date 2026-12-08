@@ -11,6 +11,7 @@
 
 
 # TODO and problems
+- sync / CMS: https://stackoverflow.com/questions/74958199/python-discord-py-slash-command-doesnt-show-up-in-server
 - /play command does not appear on server
 - how do guild_id work and how to properly sync slash commands?
 - check https://youtu.be/QnvvEGfgXHI?si=RScsIghyEJd8X-MV&t=2985 tutorial again
