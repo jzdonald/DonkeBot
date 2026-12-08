@@ -12,36 +12,41 @@ load_dotenv()
 token = os.getenv('DISCORD_TOKEN')
 
 handler= logging.FileHandler(filename='./logs/discord.log', encoding='utf-8', mode='w')
-
-
 intents = discord.Intents.default()
 intents.message_content = True
 
-bot = commands.Bot(command_prefix='*', intent=intents)
+bot = commands.Bot(command_prefix='$', intents=intents)
 
-# register new bot that has permission to read message_content
-client = discord.Client(intents=intents)
-
-
-
-@client.event
+@bot.event
 async def on_ready():
-    print(f'We have logged in as {client.user}')
-
-@client.event
+    # do stuff when bot is online
+    print(f'We have logged in as {bot.user.name}')
+@bot.event
+async def on_member_join(member):
+    # send welcome message to new member
+    await member.send("Welcome to the server uh-uh ah-ah")
+@bot.event
 async def on_message(message):
-    if message.author == client.user:
+    if message.author == bot.user:
+        # we don't want to reply to ourselves 
+        # except our ape bot is by chance schizophrenic
         return
+        
+    if "banana" in message.content.lower():
+        await message.channel.send(f"Have I heard banana, {message.author.mention}? uh-uh ah-ah") 
+        
+    # needs to be inside on_message() event
+    # allows bot to continue processing rest of the command
+    await bot.process_commands(message)
+        
+        
 
-    if message.content.startswith('$hello'):
-        await message.channel.send('Hello!')
-
-
-
+        
 @bot.command()
-async def joinDbg(ctx, arg):
-    await ctx.send("I will join voice channel {vc_name} now!".format(vc_name=arg))
+async def hello(ctx):
+    await ctx.send(f"Hello {ctx.author.mention} uh-uh ah-uh")
+    
+bot.run(token, log_handler=handler, log_level=logging.DEBUG)
 
-client.run(DISCORD_TOKEN)
 
 
