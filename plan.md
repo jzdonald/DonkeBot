@@ -37,7 +37,7 @@
 	
 
 
-# Links:
-	- https://discordpy.readthedocs.io/en/stable/ext/tasks/index.html
+# Links & Tutorials:
+- https://discordpy.readthedocs.io/en/stable/ext/tasks/index.html
 - https://www.youtube.com/watch?v=YD_N6Ffoojw
-
+- https://www.youtube.com/watch?v=QnvvEGfgXH
