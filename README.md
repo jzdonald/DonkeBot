@@ -11,6 +11,8 @@
 
 
 # TODO and problems
+- Revision Python3 OOP, naming conventions and folder structure
+- Add CustomBot Template Class https://fallendeity.github.io/discord.py-masterclass/creating-a-bot/#making-an-advanced-bot
 - https://fallendeity.github.io/discord.py-masterclass/slash-commands/ 
 - sync / CMS: https://stackoverflow.com/questions/74958199/python-discord-py-slash-command-doesnt-show-up-in-server
 - /play command does not appear on server
