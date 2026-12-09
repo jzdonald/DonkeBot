@@ -20,6 +20,13 @@ intents = discord.Intents.default()
 intents.message_content = True
 
 bot = commands.Bot(command_prefix='$', intents=intents)
+@bot.command()
+async def synccmd(ctx):
+    print("Trying to sync bot tree commands - synccmd()")
+    fmt = await ctx.bot.tree.sync(guild=ctx.guild)
+    await ctx.send(f"Synced {len(fmt)} commands to the current server")
+    
+    return
 
 @bot.event
 async def on_ready():
