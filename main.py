@@ -20,16 +20,13 @@ intents = discord.Intents.default()
 intents.message_content = True
 
 bot = commands.Bot(command_prefix='$', intents=intents)
-@bot.command()
-async def synccmd(ctx):
-    print("Trying to sync bot tree commands - synccmd()")
-    fmt = await ctx.bot.tree.sync(guild=ctx.guild)
-    await ctx.send(f"Synced {len(fmt)} commands to the current server")
-    
-    return
 
 @bot.event
 async def on_ready():
+    # do sth on bot shutdown/start
+    return
+@bot.event
+async def setup_hook():
     # do stuff when bot is online
     print(f'We have logged in as {bot.user.name}')
     print(f"My Guild ID is {GUILD_ID}")
@@ -37,10 +34,10 @@ async def on_ready():
     
     # following is only for test purposes:
     # save guild the bot is on
-    my_guild = discord.Object(id=GUILD_ID)
+    #my_guild = discord.Object(id=GUILD_ID)
     
     # sync slash commands so they come available on the server
-    await bot.tree.sync(guild=my_guild)
+    #await bot.tree.sync(guild=my_guild)
 
 @bot.event
 async def on_member_join(member):
@@ -48,7 +45,7 @@ async def on_member_join(member):
     await member.send("Welcome to the server uh-uh ah-ah")
 @bot.event
 async def on_message(message):
-    print(message.guild.id)
+    #print(message.guild.id)
     if message.author == bot.user:
         # we don't want to reply to ourselves 
         # except our ape bot is by chance schizophrenic
@@ -67,7 +64,10 @@ async def on_message(message):
 @bot.command()
 async def hello(ctx):
     await ctx.send(f"Hello {ctx.author.mention} uh-uh ah-uh")
-    
+@bot.command()
+async def ping(ctx: commands.Context) -> None:  
+    await ctx.send(f"> Pong! {round(bot.latency * 1000)}ms")
+
 @bot.tree.command(name="play", description="Join vc to test ape sound")
 @app_commands.describe(target_vc="voice channel to join")
 async def play(interaction: discord.Interaction, target_vc: str):
@@ -99,9 +99,17 @@ async def play(interaction: discord.Interaction, target_vc: str):
     voice_client.play(source)
     
     
+@bot.command()
+async def synccmd(ctx):
+    print("Trying to sync bot tree commands - synccmd()")
+    fmt = await ctx.bot.tree.sync(guild=ctx.guild)
+    await ctx.send(f"Synced {len(fmt)} commands to the current server")
+    
+    return
+
     
     
-    
+bot.setup_hook = setup_hook
 bot.run(token, log_handler=handler, log_level=logging.DEBUG)
 
 
