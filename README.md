@@ -11,6 +11,7 @@
 
 
 # TODO and problems
+- remove hard coded token from commit history
 - Revision Python3 OOP, naming conventions and folder structure
 - Add CustomBot Template Class https://fallendeity.github.io/discord.py-masterclass/creating-a-bot/#making-an-advanced-bot
 - https://fallendeity.github.io/discord.py-masterclass/slash-commands/ 
