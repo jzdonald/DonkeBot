@@ -32,25 +32,6 @@ async def disconnect(ctx: commands.Context):
         return await ctx.send("I am not connected to the voice channel!")
     await ctx.voice_client.disconnect()
     await ctx.send("Disconnected!")
-
-
-@bot.command()
-async def pause(ctx: commands.Context):
-    if ctx.voice_client is None:
-        return await ctx.send("I am not connected to the voice channel!")
-    if ctx.voice_client.is_playing():
-        ctx.voice_client.pause()
-        await ctx.send("Paused!")
-
-
-@bot.command()
-async def resume(ctx: commands.Context):
-    if ctx.voice_client is None:
-        return await ctx.send("I am not connected to the voice channel!")
-    if ctx.voice_client.is_paused():
-        ctx.voice_client.resume()
-        await ctx.send("Resumed playing!")
-
 @bot.command()
 async def play(ctx: commands.Context, file: str):
     if ctx.voice_client is None:
