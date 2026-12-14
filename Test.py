@@ -1,6 +1,14 @@
 import discord
 import logging
+import os
 from discord.ext import commands
+from dotenv import load_dotenv
+
+
+# setup dotenv so we can get our discord bot token from .env
+load_dotenv()
+token = os.getenv('DISCORD_TOKEN')
+
 
 handler= logging.FileHandler(filename='./logs/discord.log', encoding='utf-8', mode='w')
 myIntents = discord.Intents.default()
@@ -76,13 +84,4 @@ async def play(ctx: commands.Context, file: str):
 async def volume(ctx: commands.Context, volume: int):
     ctx.voice_client.source.volume = volume / 100
     await ctx.send(f"Changed volume to {volume}%")
-@bot.command()
-async def sine(ctx: commands.Context, duration: int):
-    ctx.voice_client.play(discord.PCMVolumeTransformer(
-        discord.FFmpegPCMAudio(
-            f"sine=frequency=440:duration={duration}",
-            executable="/usr/bin/ffmpeg", pipe=True
-        ),
-        volume=1.0))
-    await ctx.send(f"Playing `{file}` :musical_note:")
-bot.run("MTU3OTIwODI0MTc2MDY5ODUzOA.GrF4gF.NBkBCmMi_A4UdkUm7q0zysWeaPTKw-J2OQgWkU")
+bot.run(token)
