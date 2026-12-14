@@ -21,14 +21,14 @@
 # Plan
 
 ## Phase 0 - VC beitreten
-0. Slash Command joinDbg hinzufügen bei dem Bot einem Voice Channel der als Argument angegeben ist joined 
-1. Der Bot kann einem Voice Channel beitreten
-2. Der Bot kann in dem Voice Channel einen Sound von der Festplatte abspielen
-3. Nach dem abspielen des sounds verlässt der Bot den VC automatisch
-4. erstelle Methode/Event "troll()", die 1-3. ausführt
+~~0. Slash Command joinDbg hinzufügen bei dem Bot einem Voice Channel der als Argument angegeben ist joined~~ 
+~~1. Der Bot kann einem Voice Channel beitreten~~
+~~2. Der Bot kann in dem Voice Channel einen Sound von der Festplatte abspielen~~
+~~3. Nach dem abspielen des sounds verlässt der Bot den VC automatisch~~
+~~4. erstelle Methode/Event "troll()", die 1-3. ausführt~~
 
 ## Phase 1 - VC mit Bedingungen
-1. Der Bot tritt nur einem belegten VC bei
+~~1. Der Bot tritt nur einem belegten VC bei~~
 2. Der Bot tritt einem belegten VC nur bei, wenn er in den letzten 5 Minuten noch nicht im Channel war
 
 ## Phase 2 - Weitere Slash Commands
