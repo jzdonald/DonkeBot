@@ -24,8 +24,6 @@ async def connect(ctx: commands.Context):
         return await ctx.send("You are not connected to the voice channel!")
     await ctx.author.voice.channel.connect()
     await ctx.send("Connected!")
-
-
 @bot.command()
 async def disconnect(ctx: commands.Context):
     if ctx.voice_client is None:
@@ -48,10 +46,7 @@ async def play(ctx: commands.Context, file: str):
 @bot.command()
 async def donkey(ctx: commands.Context):
     # try to join voice channel (if there is any with users in it)
-    if ctx.author.voice is None:
-        return await ctx.send("You are not connected to the voice channel!")
-    await ctx.author.voice.channel.connect()
-    await ctx.send("Connected!")
+    await connect(ctx)
     
     source = discord.PCMVolumeTransformer(
         discord.FFmpegPCMAudio(
@@ -65,15 +60,10 @@ async def donkey(ctx: commands.Context):
     
     while ctx.voice_client.is_playing():
         await asyncio.sleep(1)
-    await ctx.voice_client.disconnect()
-    await ctx.send("Disconnected!")
+    await disconnect(ctx)
 @bot.command()
 async def volume(ctx: commands.Context, volume: int):
     ctx.voice_client.source.volume = volume / 100
     await ctx.send(f"Changed volume to {volume}%")
     
-@bot.command()
-async def help(ctx:commands.Context):
-    # TODO: display help page
-    pass
 bot.run(token)
