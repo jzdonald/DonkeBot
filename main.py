@@ -86,10 +86,13 @@ async def donkey(ctx: commands.Context):
         await asyncio.sleep(1)
     await ctx.voice_client.disconnect()
     await ctx.send("Disconnected!")
-    
-    
 @bot.command()
 async def volume(ctx: commands.Context, volume: int):
     ctx.voice_client.source.volume = volume / 100
     await ctx.send(f"Changed volume to {volume}%")
+    
+@bot.command()
+async def help(ctx:commands.Context):
+    # TODO: display help page
+    pass
 bot.run(token)
