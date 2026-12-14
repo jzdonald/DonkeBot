@@ -5,6 +5,8 @@ import asyncio
 from discord.ext import commands
 from dotenv import load_dotenv
 from DonkeyBot import DonkeyBot
+global bot
+global test_var
 # setup dotenv so we can get our discord bot token from .env
 load_dotenv()
 token = os.getenv('DISCORD_TOKEN')
@@ -16,6 +18,7 @@ myIntents.message_content = True
 
 #bot = commands.Bot(command_prefix=".", intents=myIntents)
 bot = DonkeyBot()
+test_var = True
 discord.utils.setup_logging(level=logging.DEBUG)
 @bot.command()
 async def connect(ctx: commands.Context):
@@ -44,9 +47,16 @@ async def play(ctx: commands.Context, file: str = commands.parameter(default="NO
     await ctx.send(f"Playing `{file}` :musical_note:")
 @bot.command()
 async def donkey(ctx: commands.Context):
-    if not bot.isAllowed():
-        await ctx.send(f"I'm on a timeout sorry... I can play again in {bot.timeTillAllowed()}!")
-        return
+    chk_pending = True
+    bot_allowed = bot.isAllowed()
+    time_till_allow = bot.timeTillAllowed()
+    if not bot_allowed:
+        return await ctx.send(f"I'm on a timeout sorry... I can play again in {time_till_allow} seconds!")
+    
+    #if not bot.isAllowed():
+    #if test_var:    
+        #return await ctx.send(f"I'm on a timeout sorry... I can play again in {bot.timeTillAllowed()}!")
+    #    return await ctx.send(f"Sorry I'm on a timeout...")
     
     # try to join voice channel (if there is any with users in it)
     await connect(ctx)
