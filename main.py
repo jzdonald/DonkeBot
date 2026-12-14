@@ -4,8 +4,7 @@ import os
 import asyncio
 from discord.ext import commands
 from dotenv import load_dotenv
-
-
+from DonkeyBot import DonkeyBot
 # setup dotenv so we can get our discord bot token from .env
 load_dotenv()
 token = os.getenv('DISCORD_TOKEN')
@@ -15,8 +14,8 @@ handler= logging.FileHandler(filename='./logs/discord.log', encoding='utf-8', mo
 myIntents = discord.Intents.default()
 myIntents.message_content = True
 
-bot = commands.Bot(command_prefix=".", intents=myIntents)
-
+#bot = commands.Bot(command_prefix=".", intents=myIntents)
+bot = DonkeyBot()
 discord.utils.setup_logging(level=logging.DEBUG)
 @bot.command()
 async def connect(ctx: commands.Context):
@@ -31,7 +30,7 @@ async def disconnect(ctx: commands.Context):
     await ctx.voice_client.disconnect()
     await ctx.send("Disconnected!")
 @bot.command()
-async def play(ctx: commands.Context, file: str):
+async def play(ctx: commands.Context, file: str = commands.parameter(default="NONE", description="file name")):
     if ctx.voice_client is None:
         return await ctx.send("I am not connected to the voice channel!")
 
