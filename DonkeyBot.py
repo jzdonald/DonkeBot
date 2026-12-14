@@ -9,8 +9,8 @@ class DonkeyBot(commands.Bot):
     # ---- private properties ----
     
     # interval in minutes to join
-    self._join_interval = 5*60
-    self._last_timestamp = 0
+    _join_interval = 5*60
+    _last_timestamp = 0
     def __init__(self):
         self._myIntents = discord.Intents.default()
         self._myIntents.message_content = True
@@ -25,7 +25,7 @@ class DonkeyBot(commands.Bot):
         # will check if the play timeout of the bot is over
         current_time = time.time()
         
-        if ((curent_time - self._last_timestamp) > self._join_interval):
+        if ((current_time - self._last_timestamp) > self._join_interval):
             # reset timer
             self._last_timestamp = 0
             return True
@@ -37,6 +37,8 @@ class DonkeyBot(commands.Bot):
         self._last_timestamp = time.time()
     def changeJoinInterval(self, toMinutes):
         self._join_interval = toMinutes * 60
+    def timeTillAllowed(self):
+        return self._join_interval-time.time()
         
         
         

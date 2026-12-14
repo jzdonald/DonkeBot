@@ -44,6 +44,10 @@ async def play(ctx: commands.Context, file: str = commands.parameter(default="NO
     await ctx.send(f"Playing `{file}` :musical_note:")
 @bot.command()
 async def donkey(ctx: commands.Context):
+    if not bot.isAllowed():
+        await ctx.send(f"I'm on a timeout sorry... I can play again in {bot.timeTillAllowed()}!")
+        return
+    
     # try to join voice channel (if there is any with users in it)
     await connect(ctx)
     
