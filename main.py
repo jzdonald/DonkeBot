@@ -1,116 +1,95 @@
-# This example requires the 'message_content' intent.
-# https://discordpy.readthedocs.io/en/stable/intro.html#prerequisites
-FFMPEG_PATH="/usr/bin/ffmpeg"
-AUDIO_PATH="./media/Monkebot.wav"
-GUILD_ID=""
 import discord
-from discord import app_commands
 import logging
 import os
-
-from dotenv import load_dotenv
+import asyncio
 from discord.ext import commands
+from dotenv import load_dotenv
 
+
+# setup dotenv so we can get our discord bot token from .env
 load_dotenv()
 token = os.getenv('DISCORD_TOKEN')
-GUILD_ID=os.getenv('GUILD_ID')
+
 
 handler= logging.FileHandler(filename='./logs/discord.log', encoding='utf-8', mode='w')
-intents = discord.Intents.default()
-intents.message_content = True
+myIntents = discord.Intents.default()
+myIntents.message_content = True
 
-bot = commands.Bot(command_prefix='$', intents=intents)
+bot = commands.Bot(command_prefix=".", intents=myIntents)
 
-@bot.event
-async def on_ready():
-    # do sth on bot shutdown/start
-    return
-@bot.event
-async def setup_hook():
-    # do stuff when bot is online
-    print(f'We have logged in as {bot.user.name}')
-    print(f"My Guild ID is {GUILD_ID}")
-    
-    
-    # following is only for test purposes:
-    # save guild the bot is on
-    #my_guild = discord.Object(id=GUILD_ID)
-    
-    # sync slash commands so they come available on the server
-    #await bot.tree.sync(guild=my_guild)
-
-@bot.event
-async def on_member_join(member):
-    # send welcome message to new member
-    await member.send("Welcome to the server uh-uh ah-ah")
-@bot.event
-async def on_message(message):
-    #print(message.guild.id)
-    if message.author == bot.user:
-        # we don't want to reply to ourselves 
-        # except our ape bot is by chance schizophrenic
-        return
-    
-    if "banana" in message.content.lower():
-        await message.channel.send(f"Have I heard banana, {message.author.mention}? uh-uh ah-ah") 
-        
-    # needs to be inside on_message() event
-    # allows bot to continue processing rest of the command
-    await bot.process_commands(message)
-        
-        
-
-        
+discord.utils.setup_logging(level=logging.DEBUG)
 @bot.command()
-async def hello(ctx):
-    await ctx.send(f"Hello {ctx.author.mention} uh-uh ah-uh")
-@bot.command()
-async def ping(ctx: commands.Context) -> None:  
-    await ctx.send(f"> Pong! {round(bot.latency * 1000)}ms")
+async def connect(ctx: commands.Context):
+    if ctx.author.voice is None:
+        return await ctx.send("You are not connected to the voice channel!")
+    await ctx.author.voice.channel.connect()
+    await ctx.send("Connected!")
 
-@bot.tree.command(name="play", description="Join vc to test ape sound")
-@app_commands.describe(target_vc="voice channel to join")
-async def play(interaction: discord.Interaction, target_vc: str):
-    # normally bot actions should be done with in 3 seconds
-    # joining the vc and playing a sound might take longer
-    # so we need to announce that discord w this command
-    await interaction.response.defer()
+
+@bot.command()
+async def disconnect(ctx: commands.Context):
+    if ctx.voice_client is None:
+        return await ctx.send("I am not connected to the voice channel!")
+    await ctx.voice_client.disconnect()
+    await ctx.send("Disconnected!")
+
+
+@bot.command()
+async def pause(ctx: commands.Context):
+    if ctx.voice_client is None:
+        return await ctx.send("I am not connected to the voice channel!")
+    if ctx.voice_client.is_playing():
+        ctx.voice_client.pause()
+        await ctx.send("Paused!")
+
+
+@bot.command()
+async def resume(ctx: commands.Context):
+    if ctx.voice_client is None:
+        return await ctx.send("I am not connected to the voice channel!")
+    if ctx.voice_client.is_paused():
+        ctx.voice_client.resume()
+        await ctx.send("Resumed playing!")
+
+@bot.command()
+async def play(ctx: commands.Context, file: str):
+    if ctx.voice_client is None:
+        return await ctx.send("I am not connected to the voice channel!")
+
+    source = discord.PCMVolumeTransformer(
+        discord.FFmpegPCMAudio(
+            f"./media/{file}",
+            executable="ffmpeg"
+        ),
+        volume=1.0)
+    ctx.voice_client.play(source)
+    await ctx.send(f"Playing `{file}` :musical_note:")
+@bot.command()
+async def donkey(ctx: commands.Context):
+    # try to join voice channel (if there is any with users in it)
+    if ctx.author.voice is None:
+        return await ctx.send("You are not connected to the voice channel!")
+    await ctx.author.voice.channel.connect()
+    await ctx.send("Connected!")
     
-    voice_channel = interaction.user.voice.channel
+    source = discord.PCMVolumeTransformer(
+        discord.FFmpegPCMAudio(
+            f"./media/Monkebot_cut.wav",
+            executable="ffmpeg"
+        ),
+        volume=1.3)
+        
+    await ctx.send("playing monkey sound")
+    ctx.voice_client.play(source)
     
-    if voice_channel is None:
-        await interaction.followup.send("You must be in a voice channel to test this!")
-        return
-    
-    voice_client = interaction.guild.voice_client    
-    
-    if voice_client is None:
-        # bot is not in a voice channel yet, so let it join
-        voice_client = await voice_channel.connect()
-    elif voice_channel != voice_client.channel:
-        # if bot is connected, make sure that the user that send the cmd is in the same channel
-        await voice_client.move_to(voice_channel)
-    
-    
-    source = discord.FFmpegOpusAudio(AUDIO_PATH,executable=FFMPEG_PATH, bitrate=96)
-    # load audio source
-    source = discord.FFmpegOpusAudio(AUDIO_PATH, **ffmpeg_options, executable=FFMPEG_PATH)
-    
-    voice_client.play(source)
+    while ctx.voice_client.is_playing():
+        await asyncio.sleep(1)
+    await ctx.voice_client.disconnect()
+    await ctx.send("Disconnected!")
     
     
 @bot.command()
-async def synccmd(ctx):
-    print("Trying to sync bot tree commands - synccmd()")
-    fmt = await ctx.bot.tree.sync(guild=ctx.guild)
-    await ctx.send(f"Synced {len(fmt)} commands to the current server")
-    
-    return
-
-    
-    
-bot.setup_hook = setup_hook
-bot.run(token, log_handler=handler, log_level=logging.DEBUG)
-
-
-
+async def volume(ctx: commands.Context, volume: int):
+    ctx.voice_client.source.volume = volume / 100
+    await ctx.send(f"Changed volume to {volume}%")
+bot.run(token)
