@@ -66,7 +66,7 @@ async def play(ctx: commands.Context, file: str):
     source = discord.PCMVolumeTransformer(
         discord.FFmpegPCMAudio(
             f"./media/{file}",
-            executable="./ffmpeg-4.2.11/ffmpeg"
+            executable="ffmpeg"
         ),
         volume=1.0)
     ctx.voice_client.play(source)
