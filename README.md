@@ -43,8 +43,9 @@
 	wähle zufällige Zahl zwischen 1 und maxInterval
 	warte ergebnis ab und führe "troll()" aus
 
-## Phase 3 - Feinheiten
+## Phase 4 - Feinheiten
 - lese ab wie lange der vc schon belegt ist, basierend darauf beeinflussen Join timeout 
+- brezhnev 
 
 ## Phase X - Auf Git veröffentlichen
 (noch keine Ahnung wie man das umsetzt, nur so eine Idee)
