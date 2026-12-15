@@ -2,8 +2,10 @@ import discord
 import logging
 import os
 import asyncio
+
 from discord.ext import commands
 from dotenv import load_dotenv
+
 from DonkeyBot import DonkeyBot
 # setup dotenv so we can get our discord bot token from .env
 load_dotenv()
@@ -14,7 +16,7 @@ handler= logging.FileHandler(filename='./logs/discord.log', encoding='utf-8', mo
 myIntents = discord.Intents.default()
 myIntents.message_content = True
 
-bot = DonkeyBot()
+bot = DonkeyBot(join_timeout=30)
 discord.utils.setup_logging(level=logging.DEBUG)
 @bot.command()
 async def connect(ctx: commands.Context):

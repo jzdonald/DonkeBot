@@ -2,16 +2,18 @@ from discord.ext import commands
 import discord
 from dotenv import load_dotenv
 import os
+from datetime import datetime
 import time
+DEFAULT_TIMEOUT=5*60
 class DonkeyBot(commands.Bot):
     # class to keep track of intervals and cooldowns regarding the bot
     
     # ---- private properties ----
-    
-    # interval in minutes to join
-    _join_interval = 5*60
+    # interval in seconds to join
+    _join_interval = 30
     _last_timestamp = 0
-    def __init__(self):
+    
+    def __init__(self, join_timeout=DEFAULT_TIMEOUT):
         self._myIntents = discord.Intents.default()
         self._myIntents.message_content = True
         self._command_prefix ="."
@@ -38,8 +40,25 @@ class DonkeyBot(commands.Bot):
     def changeJoinInterval(self, toMinutes):
         self._join_interval = toMinutes * 60
     def timeTillAllowed(self):
-        d = self._last_timestamp-self._join_interval
-        return d if d > 0 else 0 
+        # if current time - the time the bot joined is more or equal than _join_interval
+        # return 0
+        # else return (time.time() - self._last_timestamp) in human readable format
+        
+        # return timeout interval - [(last_timestamp bot joined vc) - (current_time)]
+        current_time = time.time()
+        
+        d = current_time - self._last_timestamp
+        out = None
+        if d >= self._join_interval:
+            # bot is ready we dont need to calculate time left
+            out = 0
+        else:
+            out = self._join_interval -  d 
+            
+        return self._epochToReadable(out)
+    def _epochToReadable(self, epoch):
+        # converts epoch timestamp into human readable format
+        return datetime.fromtimestamp(epoch).strftime('%Y-%m-%d %H:%M:%S')
         
         
         
