@@ -5,8 +5,6 @@ import asyncio
 from discord.ext import commands
 from dotenv import load_dotenv
 from DonkeyBot import DonkeyBot
-global bot
-global test_var
 # setup dotenv so we can get our discord bot token from .env
 load_dotenv()
 token = os.getenv('DISCORD_TOKEN')
@@ -16,9 +14,7 @@ handler= logging.FileHandler(filename='./logs/discord.log', encoding='utf-8', mo
 myIntents = discord.Intents.default()
 myIntents.message_content = True
 
-#bot = commands.Bot(command_prefix=".", intents=myIntents)
 bot = DonkeyBot()
-test_var = True
 discord.utils.setup_logging(level=logging.DEBUG)
 @bot.command()
 async def connect(ctx: commands.Context):
@@ -47,19 +43,11 @@ async def play(ctx: commands.Context, file: str = commands.parameter(default="NO
     await ctx.send(f"Playing `{file}` :musical_note:")
 @bot.command()
 async def donkey(ctx: commands.Context):
-    chk_pending = True
-    bot_allowed = bot.isAllowed()
-    time_till_allow = bot.timeTillAllowed()
-    if not bot_allowed:
-        return await ctx.send(f"I'm on a timeout sorry... I can play again in {time_till_allow} seconds!")
-    
-    #if not bot.isAllowed():
-    #if test_var:    
-        #return await ctx.send(f"I'm on a timeout sorry... I can play again in {bot.timeTillAllowed()}!")
-    #    return await ctx.send(f"Sorry I'm on a timeout...")
-    
-    # try to join voice channel (if there is any with users in it)
-    await connect(ctx)
+    if bot.isAllowed():
+        bot.updateTimestamp()
+        await connect(ctx)
+    else:
+        return await ctx.send(f"I'm on a timeout, I've got {bot.timeTillAllowed()} seconds left to wait until I can annoy people again :(")
     
     source = discord.PCMVolumeTransformer(
         discord.FFmpegPCMAudio(
@@ -68,7 +56,7 @@ async def donkey(ctx: commands.Context):
         ),
         volume=1.3)
         
-    await ctx.send("playing monkey sound")
+    await ctx.send(f"playing monkey sound ")
     ctx.voice_client.play(source)
     
     while ctx.voice_client.is_playing():
@@ -78,5 +66,6 @@ async def donkey(ctx: commands.Context):
 async def volume(ctx: commands.Context, volume: int):
     ctx.voice_client.source.volume = volume / 100
     await ctx.send(f"Changed volume to {volume}%")
-    
+
+
 bot.run(token)
