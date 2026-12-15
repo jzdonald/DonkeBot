@@ -38,7 +38,8 @@ class DonkeyBot(commands.Bot):
     def changeJoinInterval(self, toMinutes):
         self._join_interval = toMinutes * 60
     def timeTillAllowed(self):
-        return self._join_interval-time.time()
+        d = self._last_timestamp-self._join_interval
+        return d if d > 0 else 0 
         
         
         
