@@ -55,6 +55,7 @@
 1. setup script, welches dependencies installiert
 2. nutzer muss dc token angeben
 3. berechtigungen auflisten
+4. Bisherige Commits überprüfen ob kein TOKEN aus Versehen darin steht oder TOKEN deaktivieren
 ...
 	
 
