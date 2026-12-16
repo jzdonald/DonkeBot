@@ -72,14 +72,14 @@ async def volume(ctx: commands.Context, volume: int):
 @bot.command()
 async def setCooldown(ctx: commands.Context, cooldown_val:str):
     try:
-        int(cooldown_val)
+        value = int(cooldown_val)
     except ValueError:
-        return await ctx.send("Invalid input!")
-    if (cooldown_val > 0) and (cooldown_val <= MAX_TIMEOUT):
-        bot.changeJoinInterval(cooldown_val)
-        return await ctx.send(f"Bot cooldown interval set to {cooldown_val}")
+        return await ctx.send(f"Invalid input!")
+    if (value > 0) and (value <= MAX_TIMEOUT):
+        bot.changeJoinInterval(value)
+        return await ctx.send(f"Bot cooldown interval set to {value}")
     else:
-        return await ctx.send(f"{cooldown_val} is not a valid value for the bot cooldown. Value must be greater than 0 and smaller or equal to 360 Minutes")
+        return await ctx.send(f"{value} is not a valid value for the bot cooldown. Value must be greater than 0 and smaller or equal to 360 Minutes")
 
 
 bot.run(token)
