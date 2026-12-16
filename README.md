@@ -44,7 +44,11 @@
 
 ## Phase 4 - Feinheiten
 - lese ab wie lange der vc schon belegt ist, basierend darauf beeinflussen Join timeout 
-- brezhnev 
+- 
+## Phase 5 - Allgemeine Klasse RandomVCBot
+- erstelle allgemeine RandomVCBot Klasse, die einen Bot beschreibt der basierend auf vorher definierten timeouts vc joined
+- ermögliche auch verwendung unterschiedlicher sounds die zufällig ausgewählt werden
+-> Brezhnev Sound Bot 
 
 ## Phase X - Auf Git veröffentlichen
 (noch keine Ahnung wie man das umsetzt, nur so eine Idee)
