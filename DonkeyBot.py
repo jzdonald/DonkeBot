@@ -5,6 +5,7 @@ import os
 from datetime import datetime
 import time
 DEFAULT_TIMEOUT=5*60
+MAX_TIMEOUT=360*60 # max timeout of 6 hours
 class DonkeyBot(commands.Bot):
     # class to keep track of intervals and cooldowns regarding the bot
     
@@ -37,8 +38,8 @@ class DonkeyBot(commands.Bot):
         # will save the timestamp the bot last played an audio
         # will run every time bot plays audio
         self._last_timestamp = time.time()
-    def changeJoinInterval(self, toMinutes):
-        self._join_interval = toMinutes * 60
+    def changeJoinInterval(self, minutes):
+        self._join_interval = minutes * 60
     def timeTillAllowed(self):
         # if current time - the time the bot joined is more or equal than _join_interval
         # return 0

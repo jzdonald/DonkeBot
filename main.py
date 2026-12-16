@@ -7,6 +7,7 @@ from discord.ext import commands
 from dotenv import load_dotenv
 
 from DonkeyBot import DonkeyBot
+MAX_TIMEOUT=360
 # setup dotenv so we can get our discord bot token from .env
 load_dotenv()
 token = os.getenv('DISCORD_TOKEN')
@@ -68,6 +69,17 @@ async def donkey(ctx: commands.Context):
 async def volume(ctx: commands.Context, volume: int):
     ctx.voice_client.source.volume = volume / 100
     await ctx.send(f"Changed volume to {volume}%")
+@bot.command()
+async def setCooldown(ctx: commands.Context, cooldown_val:str):
+    try:
+        int(cooldown_val)
+    except ValueError:
+        return await ctx.send("Invalid input!")
+    if (cooldown_val > 0) and (cooldown_val <= MAX_TIMEOUT):
+        bot.changeJoinInterval(cooldown_val)
+        return await ctx.send(f"Bot cooldown interval set to {cooldown_val}")
+    else:
+        return await ctx.send(f"{cooldown_val} is not a valid value for the bot cooldown. Value must be greater than 0 and smaller or equal to 360 Minutes")
 
 
 bot.run(token)
