@@ -1,88 +1,89 @@
-from discord.ext import commands
-import discord
-from dotenv import load_dotenv
+# based on https://fallendeity.github.io/discord.py-masterclass/creating-a-bot/#using-commands-and-events
+import datetime
+import logging
 import os
-from datetime import datetime
-import time
-import random
+import traceback
+import typing
+
+import aiohttp
+import discord
+from discord.ext import commands
+from dotenv import load_dotenv
+from BotLogic import BotLogic
 
 class DonkeyBot(commands.Bot):
-    DEFAULT_TIMEOUT=5*60
-    MAX_TIMEOUT=360*60 # max timeout of 6 hours
-    MAX_ROLL_INTERVAL=180*60
-    # class to keep track of intervals and cooldowns regarding the bot
+    client: aiohttp.ClientSession
+    _uptime: datetime.datetime = datetime.datetime.utcnow()
     
-    # ---- private properties ----
-    # interval in seconds to join
-    _cooldown = 30
-    _last_timestamp = 0
-    def __init__(self, join_timeout=DEFAULT_TIMEOUT):
-        self._myIntents = discord.Intents.default()
-        self._myIntents.message_content = True
-        self._command_prefix ="."
+    def __init__(self, prefix: str, ext_dir: str, *args: typing.Any, **kwargs: typing.Any) -> None:
+        intents = discord.Intents.default()
+        intents.members = True
+        intents.message_content = True
         
-        load_dotenv()
-        self._token = os.getenv('DISCORD_TOKEN')
+        super().__init__(*args, **kwargs, command_prefix=commands.when_mentioned_or(prefix), intents=intents)
+        
+        self.logger = logging.getLogger(self.__class__.__name__)
+        self.ext_dir = ext_dir
+        self.synced = False
 
-        super().__init__(command_prefix=self._command_prefix, intents=self._myIntents)
+        # create bot logic object to track time and calculate moment bot will join 
+        self._logic = BotLogic()
+    async def _load_extensions(self) -> None:
+        if not os.path.isdir(self.ext_dir):
+            self.logger.error(f"Extension directory {self.ext_dir} does not exist.")
+            return
+        for filename in os.listdir(self.ext_dir):
+            if filename.endswith(".py") and not filename.startswith("_"):
+                try:
+                    await self.load_extension(f"{self.ext_dir}.{filename[:-3]}")
+                    self.logger.info(f"Loaded extension {filename[:-3]}")
+                except commands.ExtensionError:
+                    self.logger.error(f"Failed to load extension {filename[:-3]}\n{traceback.format_exc()}")
+
+    async def on_error(self, event_method: str, *args: typing.Any, **kwargs: typing.Any) -> None:
+        self.logger.error(f"An error occurred in {event_method}.\n{traceback.format_exc()}")
+
+    async def on_ready(self) -> None:
+        self.logger.info(f"Logged in as {self.user} ({self.user.id})")
+
+    async def setup_hook(self) -> None:
+        self.client = aiohttp.ClientSession()
+        await self._load_extensions()
+        if not self.synced:
+            await self.tree.sync()
+            self.synced = not self.synced
+            self.logger.info("Synced command tree")
         
-    def isAllowed(self):
-        # will check if the play timeout of the bot is over
-        current_time = time.time()
+        # start tasks
         
-        if ((current_time - self._last_timestamp) > self._cooldown):
-            # reset timer
-            self._last_timestamp = 0
-            return True
-        else:
-            return False
-    def updateTimestamp(self):
-        # will save the timestamp the bot last played an audio
-        # will run every time bot plays audio
-        self._last_timestamp = time.time()
-    def changeCooldownInterval(self, minutes):
-        self._cooldown = minutes * 60
-    def getCooldown(self):
-        return self._cooldown * 60
-    def timeTillAllowed(self):
-        # if current time - the time the bot joined is more or equal than _cooldown
-        # return 0
-        # else return (time.time() - self._last_timestamp) in human readable format
-        
-        # return timeout interval - [(last_timestamp bot joined vc) - (current_time)]
-        current_time = time.time()
-        
-        d = current_time - self._last_timestamp
-        out = None
-        if d >= self._cooldown:
-            # bot is ready we dont need to calculate time left
-            out = 0
-        else:
-            out = self._cooldown -  d 
-            
-        return self._epochToReadable(out)
-    def _epochToReadable(self, epoch):
-        # converts epoch timestamp into human readable format
-        # TODO: fix that it always display one hour too much
-        return datetime.fromtimestamp(epoch).strftime('%H hours %M minutes %S seconds')
-        
-    def _calculate_roll_factor(self):
-        # create three types of random factors to calculate amount of time till bot will join randomly
-        r_factor_mid_rare = 1/random.randrange(1,9)
-        r_factor_frequent = 1/random.randrange(1,17)
-        r_factor_very_rare = 1/random.randrange(1,3)
-        
-        # put factors into list with different weight
-        factors = (r_factor_mid_rare, r_factor_mid_rare, r_factor_mid_rare, r_factor_mid_rare, 
-                    r_factor_frequent, r_factor_frequent, 
-                    r_factor_very_rare, r_factor_very_rare)
-         
-        # pick random and return
-        return random.choice(factors) 
-        
-    def roll(self):
-        
-        # get max minutes to wait till random join in minutes
-        max_roll = self.MAX_ROLL_INTERVAL / 60
-        
-        return (self._calculate_roll_factor() * max_roll)
+
+    async def close(self) -> None:
+        await super().close()
+        await self.client.close()
+
+    def run(self, *args: typing.Any, **kwargs: typing.Any) -> None:
+        load_dotenv()
+        try:
+            super().run(str(os.getenv("DISCORD_TOKEN")), *args, **kwargs)
+        except (discord.LoginFailure, KeyboardInterrupt):
+            self.logger.info("Exiting...")
+            exit()
+
+    @property
+    def user(self) -> discord.ClientUser:
+        assert super().user, "Bot is not ready yet"
+        return typing.cast(discord.ClientUser, super().user)
+
+    @property
+    def uptime(self) -> datetime.timedelta:
+        return datetime.datetime.utcnow() - self._uptime
+
+
+def main() -> None:
+    logging.basicConfig(level=logging.INFO, format="[%(asctime)s] %(levelname)s: %(message)s")
+    bot = DonkeyBot(prefix=".", ext_dir="cogs")
+    bot.run()
+
+
+if __name__ == "__main__":
+    main()
