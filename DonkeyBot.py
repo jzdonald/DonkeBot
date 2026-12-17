@@ -81,7 +81,7 @@ class DonkeyBot(commands.Bot):
 
 def main() -> None:
     logging.basicConfig(level=logging.INFO, format="[%(asctime)s] %(levelname)s: %(message)s")
-    bot = DonkeyBot(prefix=".", ext_dir="cogs")
+    bot = DonkeyBot(prefix=".", ext_dir="cog")
     bot.run()
 
 
