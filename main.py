@@ -3,7 +3,7 @@ import logging
 import os
 import asyncio
 
-from discord.ext import commands
+from discord.ext import commands, tasks
 from dotenv import load_dotenv
 
 from DonkeyBot import DonkeyBot
@@ -18,6 +18,8 @@ myIntents = discord.Intents.default()
 myIntents.message_content = True
 
 bot = DonkeyBot(join_timeout=30)
+STD_COOLDOWN = bot.getCooldown()
+
 discord.utils.setup_logging(level=logging.DEBUG)
 @bot.command()
 async def connect(ctx: commands.Context):
@@ -80,9 +82,9 @@ async def setCooldown(ctx: commands.Context, cooldown_val:str):
         return await ctx.send(f"Bot cooldown interval set to {value}")
     else:
         return await ctx.send(f"{value} is not a valid value for the bot cooldown. Value must be greater than 0 and smaller or equal to 360 Minutes")
-
 @bot.command()
 async def reroll(ctx: commands.Context):
     # choose random number between
     return await ctx.send(f"Roll sucessfull, bot will join in {bot.roll()} minutes ")
+
 bot.run(token)

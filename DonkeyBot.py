@@ -42,6 +42,8 @@ class DonkeyBot(commands.Bot):
         self._last_timestamp = time.time()
     def changeCooldownInterval(self, minutes):
         self._cooldown = minutes * 60
+    def getCooldown(self):
+        return self._cooldown * 60
     def timeTillAllowed(self):
         # if current time - the time the bot joined is more or equal than _cooldown
         # return 0
@@ -75,6 +77,7 @@ class DonkeyBot(commands.Bot):
                     r_factor_frequent, r_factor_frequent, 
                     r_factor_very_rare, r_factor_very_rare)
          
+        # pick random and return
         return random.choice(factors) 
         
     def roll(self):
