@@ -81,5 +81,8 @@ async def setCooldown(ctx: commands.Context, cooldown_val:str):
     else:
         return await ctx.send(f"{value} is not a valid value for the bot cooldown. Value must be greater than 0 and smaller or equal to 360 Minutes")
 
-
+@bot.command()
+async def roll(ctx: commands.Context):
+    # choose random number between
+    pass
 bot.run(token)

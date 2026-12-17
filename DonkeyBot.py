@@ -59,7 +59,8 @@ class DonkeyBot(commands.Bot):
         return self._epochToReadable(out)
     def _epochToReadable(self, epoch):
         # converts epoch timestamp into human readable format
-        return datetime.fromtimestamp(epoch).strftime('%H hours %M minutes %S seconds ')
+        # TODO: fix that it always display one hour too much
+        return datetime.fromtimestamp(epoch).strftime('%H hours %M minutes %S seconds')
         
         
         
