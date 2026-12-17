@@ -11,7 +11,7 @@ from discord.ext import commands
 from dotenv import load_dotenv
 from BotLogic import BotLogic
 
-class DonkeyBot(commands.Bot):
+class DonkeyBot(commands.Bot, BotLogic):
     client: aiohttp.ClientSession
     _uptime: datetime.datetime = datetime.datetime.utcnow()
     
@@ -20,8 +20,9 @@ class DonkeyBot(commands.Bot):
         intents.members = True
         intents.message_content = True
         
-        super().__init__(*args, **kwargs, command_prefix=commands.when_mentioned_or(prefix), intents=intents)
-        
+        #super().__init__(*args, **kwargs, command_prefix=commands.when_mentioned_or(prefix), intents=intents)
+        commands.Bot.__init__(self,*args, **kwargs, command_prefix=commands.when_mentioned_or(prefix), intents=intents)
+        BotLogic.__init__(self)
         self.logger = logging.getLogger(self.__class__.__name__)
         self.ext_dir = ext_dir
         self.synced = False
@@ -77,8 +78,7 @@ class DonkeyBot(commands.Bot):
     @property
     def uptime(self) -> datetime.timedelta:
         return datetime.datetime.utcnow() - self._uptime
-
-
+    
 def main() -> None:
     logging.basicConfig(level=logging.INFO, format="[%(asctime)s] %(levelname)s: %(message)s")
     bot = DonkeyBot(prefix=".", ext_dir="cog")

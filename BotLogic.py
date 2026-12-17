@@ -6,7 +6,7 @@ from datetime import datetime
 import time
 import random
 
-class BotLogic(commands.Bot):
+class BotLogic():
     DEFAULT_TIMEOUT=5*60
     MAX_TIMEOUT=360*60 # max timeout of 6 hours
     MAX_ROLL_INTERVAL=180*60
