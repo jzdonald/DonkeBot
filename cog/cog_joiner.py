@@ -15,21 +15,7 @@ class COG_Joiner(commands.Cog):
         
     @tasks.loop(seconds=30)    
     async def my_task(self):
-        
-        # TODO: move donkey code to play_donkey command, run from donkey  
-        """
-        @commands.command()
-        async def donkey(self, ctx: commands.Context):
-            self.last_ctx = ctx
-            await self.play_donkey(ctx)
-            
-        
-        put this here
-        if self.last_ctx is not None:
-            await self.play_donkey(self.last_ctx)
-        """
-        
-        
+        pass
     @commands.command()
     async def donkey(self,ctx: commands.Context):
         # get the cog needed to join vc
