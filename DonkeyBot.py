@@ -4,16 +4,18 @@ from dotenv import load_dotenv
 import os
 from datetime import datetime
 import time
-DEFAULT_TIMEOUT=5*60
-MAX_TIMEOUT=360*60 # max timeout of 6 hours
+import random
+
 class DonkeyBot(commands.Bot):
+    DEFAULT_TIMEOUT=5*60
+    MAX_TIMEOUT=360*60 # max timeout of 6 hours
+    MAX_ROLL_INTERVAL=180*60
     # class to keep track of intervals and cooldowns regarding the bot
     
     # ---- private properties ----
     # interval in seconds to join
     _cooldown = 30
     _last_timestamp = 0
-    
     def __init__(self, join_timeout=DEFAULT_TIMEOUT):
         self._myIntents = discord.Intents.default()
         self._myIntents.message_content = True
@@ -62,10 +64,22 @@ class DonkeyBot(commands.Bot):
         # TODO: fix that it always display one hour too much
         return datetime.fromtimestamp(epoch).strftime('%H hours %M minutes %S seconds')
         
-    def roll(self):
-        # if bot is allowed to join
-        # 
+    def _calculate_roll_factor(self):
+        # create three types of random factors to calculate amount of time till bot will join randomly
+        r_factor_mid_rare = 1/random.randrange(1,9)
+        r_factor_frequent = 1/random.randrange(1,17)
+        r_factor_very_rare = 1/random.randrange(1,3)
         
-    
-
-    
+        # put factors into list with different weight
+        factors = (r_factor_mid_rare, r_factor_mid_rare, r_factor_mid_rare, r_factor_mid_rare, 
+                    r_factor_frequent, r_factor_frequent, 
+                    r_factor_very_rare, r_factor_very_rare)
+         
+        return random.choice(factors) 
+        
+    def roll(self):
+        
+        # get max minutes to wait till random join in minutes
+        max_roll = self.MAX_ROLL_INTERVAL / 60
+        
+        return (self._calculate_roll_factor() * max_roll)
