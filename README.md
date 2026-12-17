@@ -44,7 +44,7 @@
 
 ## Phase 4 - Feinheiten
 - lese ab wie lange der vc schon belegt ist, basierend darauf beeinflussen Join timeout 
-- 
+- Funktionen in cogs auslagern https://discordpy.readthedocs.io/en/stable/ext/commands/cogs.html
 ## Phase 5 - Allgemeine Klasse RandomVCBot
 - erstelle allgemeine RandomVCBot Klasse, die einen Bot beschreibt der basierend auf vorher definierten timeouts vc joined
 - ermögliche auch verwendung unterschiedlicher sounds die zufällig ausgewählt werden
