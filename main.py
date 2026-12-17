@@ -76,7 +76,7 @@ async def setCooldown(ctx: commands.Context, cooldown_val:str):
     except ValueError:
         return await ctx.send(f"Invalid input!")
     if (value > 0) and (value <= MAX_TIMEOUT):
-        bot.changeJoinInterval(value)
+        bot.changeCooldownInterval(value)
         return await ctx.send(f"Bot cooldown interval set to {value}")
     else:
         return await ctx.send(f"{value} is not a valid value for the bot cooldown. Value must be greater than 0 and smaller or equal to 360 Minutes")
@@ -84,5 +84,5 @@ async def setCooldown(ctx: commands.Context, cooldown_val:str):
 @bot.command()
 async def roll(ctx: commands.Context):
     # choose random number between
-    pass
+    
 bot.run(token)

@@ -11,7 +11,7 @@ class DonkeyBot(commands.Bot):
     
     # ---- private properties ----
     # interval in seconds to join
-    _join_interval = 30
+    _cooldown = 30
     _last_timestamp = 0
     
     def __init__(self, join_timeout=DEFAULT_TIMEOUT):
@@ -28,7 +28,7 @@ class DonkeyBot(commands.Bot):
         # will check if the play timeout of the bot is over
         current_time = time.time()
         
-        if ((current_time - self._last_timestamp) > self._join_interval):
+        if ((current_time - self._last_timestamp) > self._cooldown):
             # reset timer
             self._last_timestamp = 0
             return True
@@ -38,10 +38,10 @@ class DonkeyBot(commands.Bot):
         # will save the timestamp the bot last played an audio
         # will run every time bot plays audio
         self._last_timestamp = time.time()
-    def changeJoinInterval(self, minutes):
-        self._join_interval = minutes * 60
+    def changeCooldownInterval(self, minutes):
+        self._cooldown = minutes * 60
     def timeTillAllowed(self):
-        # if current time - the time the bot joined is more or equal than _join_interval
+        # if current time - the time the bot joined is more or equal than _cooldown
         # return 0
         # else return (time.time() - self._last_timestamp) in human readable format
         
@@ -50,11 +50,11 @@ class DonkeyBot(commands.Bot):
         
         d = current_time - self._last_timestamp
         out = None
-        if d >= self._join_interval:
+        if d >= self._cooldown:
             # bot is ready we dont need to calculate time left
             out = 0
         else:
-            out = self._join_interval -  d 
+            out = self._cooldown -  d 
             
         return self._epochToReadable(out)
     def _epochToReadable(self, epoch):
@@ -62,7 +62,9 @@ class DonkeyBot(commands.Bot):
         # TODO: fix that it always display one hour too much
         return datetime.fromtimestamp(epoch).strftime('%H hours %M minutes %S seconds')
         
-        
+    def roll(self):
+        # if bot is allowed to join
+        # 
         
     
 
