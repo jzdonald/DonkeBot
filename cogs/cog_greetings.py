@@ -1,4 +1,4 @@
-from discord import commands
+from discord.ext import commands
 import discord
 class Greetings(commands.Cog):
     def __init__(self, bot):
@@ -20,4 +20,7 @@ class Greetings(commands.Cog):
         else:
             await ctx.send(f'Hello {member.name}... This feels familiar ah-ah')
         self._last_member = member
+        
+def setup(bot):
+    bot.add_cog(Greetings(bot))
 

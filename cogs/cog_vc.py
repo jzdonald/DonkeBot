@@ -1,4 +1,4 @@
-from discord import commands
+from discord.ext import commands
 import discord
 class COG_VC(commands.Cog):
     def __init__(self, bot):
@@ -29,4 +29,7 @@ class COG_VC(commands.Cog):
             volume=1.0)
         ctx.voice_client.play(source)
         await ctx.send(f"Playing `{file}` :musical_note:")
+
+def setup(bot):
+    bot.add_cog(COG_VC(bot))
 
