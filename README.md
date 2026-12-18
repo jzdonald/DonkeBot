@@ -45,7 +45,7 @@
 - [Tasks tutorial verstehen](https://discordpy.readthedocs.io/en/stable/ext/tasks/index.html)
 - [voice_state_update-Funktion?](https://stackoverflow.com/questions/73611318/discord-py-invoking-command-with-no-context) 	
 - [API Reference:  discord.on_voice_state_update(member, before, after)](https://discordpy.readthedocs.io/en/latest/api.html#channels)
-
+- cog: keep track of which users are in voice channels, only let bot join automatically 
 ## Phase 5 - Feinheiten
 ### Dateien aufräumen und Funktionen auslagern (cogs & OOP)
 - lese ab wie lange der vc schon belegt ist, basierend darauf beeinflussen Join timeout 
