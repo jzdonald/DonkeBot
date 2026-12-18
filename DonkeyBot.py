@@ -78,6 +78,20 @@ class DonkeyBot(commands.Bot, BotLogic):
     @property
     def uptime(self) -> datetime.timedelta:
         return datetime.datetime.utcnow() - self._uptime
+        
+        
+        
+    # Methods that interface different cogs
+    def updateJoinInterval(self, arg_minutes): 
+        cog_joiner = self.get_cog("COG_Joiner")
+        
+        # update interval in BotLogic Instance
+        self.changeCooldownInterval(arg_minutes)
+        
+        # update interval in cog_joiner join task
+        cog_joiner.changeTaskInterval(arg_minutes)
+        
+        
     
 def main() -> None:
     logging.basicConfig(level=logging.INFO, format="[%(asctime)s] %(levelname)s: %(message)s")

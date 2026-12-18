@@ -88,6 +88,6 @@ class BotLogic():
         result = int((self._calculate_roll_factor() * max_roll)) 
         #return (self._calculate_roll_factor() * max_roll)
         
-        self._cooldown = result * 60 # convert back to seconds
+        self._cooldown = result * 60 # convert back to seconds 
         
         return result

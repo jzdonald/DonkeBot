@@ -19,7 +19,8 @@ class COG_Joiner(commands.Cog):
         
         # start our task
         self.join_task.start()
-
+    def changeTaskInterval(self, arg_minutes):
+        self.join_task.change_interval(minutes=arg_minutes) # TODO maybe change this to be less spaghetti coded
     # you can stop the task when the cog is unloaded
     async def cog_unload(self):
         self.join_task.stop()
@@ -27,8 +28,10 @@ class COG_Joiner(commands.Cog):
     @tasks.loop(minutes=5)    
     async def join_task(self):
         if self._active_vc:
-            pass
-        pass
+            self.bot.logger.info(f"COG_Joiner: join_task() - I will join {self._active_vc} now")
+            await self.donkey()
+        else:
+            self.bot.logger.info(f"COG_Joiner: join_task() - No active vc to join")
     # bot will focus on the most active channel
     @commands.Cog.listener()
     async def on_voice_state_update(self, member, before, after):
@@ -46,6 +49,10 @@ class COG_Joiner(commands.Cog):
             # member changed channel
             # check if one of those channels is now empty
             pass
+    async def _donkey(self, vc: discord.VoiceChannel):
+        # TODO: load cog_vc and join specific voice channel, also check if this has to be async
+        pass
+    
     @commands.command()
     async def donkey(self,ctx: commands.Context):
         # get the cog needed to join vc

@@ -11,13 +11,16 @@ class COG_Config(commands.Cog):
         except ValueError:
             return await ctx.send(f"Invalid input!")
         if (value > 0) and (value <= self.bot.MAX_TIMEOUT):
-            self.bot.changeCooldownInterval(value)
+            self.bot.updateJoinInterval(value)
             return await ctx.send(f"Bot cooldown interval set to {value}")
         else:
             return await ctx.send(f"{value} is not a valid value for the bot cooldown. Value must be greater than 0 and smaller or equal to 360 Minutes")
     @commands.command()
     async def reroll(self, ctx: commands.Context):
-        # choose random number between
+        # roll using bot logic
+        result = self.bot.roll()
+        self.bot.updateJoinInterval(result)
+        
         return await ctx.send(f"Roll sucessfull, bot will join in {self.bot.roll()} minutes ")
 
 async def setup(bot):

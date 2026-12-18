@@ -29,7 +29,18 @@ class COG_VC(commands.Cog):
             volume=1.0)
         ctx.voice_client.play(source)
         await ctx.send(f"Playing `{file}` :musical_note:")
-        
+    
+    # join a specific voice channel by its instance
+    async def connect_specific(self, vc: discord.VoiceClient):
+        pass
+    # disconnect from specific voice channel by its instance
+    async def disconnect_specific(self, vc: discord.VoiceClient):
+        pass
+    # play a sound inside specific voice channel
+    async def play_specific(self, vc: discord.VoiceClient, file: str, volume: float):
+        pass
+    
+    
 async def setup(bot):
     #bot.add_command(super_command)    
     await bot.add_cog(COG_VC(bot))
