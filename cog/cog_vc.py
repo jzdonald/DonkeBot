@@ -29,7 +29,6 @@ class COG_VC(commands.Cog):
             volume=1.0)
         ctx.voice_client.play(source)
         await ctx.send(f"Playing `{file}` :musical_note:")
-    
         
 async def setup(bot):
     #bot.add_command(super_command)    
