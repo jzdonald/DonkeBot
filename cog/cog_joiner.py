@@ -6,31 +6,35 @@ class COG_Joiner(commands.Cog):
         self.bot = bot
         self._last_mamber = None
         self._members = {}
-        self._active_vc = None
+        
+        
+        
+        #TODO: change to list and track multiple voice_channels
+        self._active_vc = None 
     # you can start the task when the cog is loaded        
     async def cog_load(self):
-        self.my_task.start()
+        
+        # change task.loop interval to BotLogic _cooldown_interval
+        self.join_task.change_interval(minutes=self.bot.getCooldown())
+        
+        # start our task
+        self.join_task.start()
 
     # you can stop the task when the cog is unloaded
     async def cog_unload(self):
-        self.my_task.stop()
+        self.join_task.stop()
         
-    @tasks.loop(seconds=30)    
-    async def my_task(self):
+    @tasks.loop(minutes=5)    
+    async def join_task(self):
         if self._active_vc:
-            # there is an active vc atm
-            # join it
             pass
-        # else do nothing
         pass
-    
     # bot will focus on the most active channel
     @commands.Cog.listener()
     async def on_voice_state_update(self, member, before, after):
-        
         if after.channel == None: # user left vc
             # did the user leave our targeted vc?
-            if before.channel == self._active_vc: # TODO: what happens if both are none
+            if before.channel == self._active_vc: # TODO: what happens if both are None?
                 # is it now empty?
                 if not before.channel.members:
                     self._active_vc = None
@@ -51,7 +55,7 @@ class COG_Joiner(commands.Cog):
             self.bot.updateTimestamp()
             await cog.connect(ctx)
         else:
-            return await ctx.send(f"I'm on a timeout, I've got {bot.timeTillAllowed()} seconds left to wait until I can annoy people again :(")
+            return await ctx.send(f"I'm on a timeout, I've got {self.bot.timeTillAllowed()} seconds left to wait until I can annoy people again :(")
         
         source = discord.PCMVolumeTransformer(
             discord.FFmpegPCMAudio(
@@ -71,7 +75,7 @@ class COG_Joiner(commands.Cog):
     async def vc_info(self, ctx: commands.Context):
         # give information about active voice channels
         if self._active_vc:
-            return await ctx.send(f"Currently targeted voice channel is {self._active_vc} and has {len(self._active_vc.members)} members")
+            return await ctx.send(f"Currently targeted voice channel is {self._active_vc} and has {len(self._active_vc.members)} member(s)")
         else:
             return await ctx.send("There are currently no active voice channels on this server")
 async def setup(bot):
