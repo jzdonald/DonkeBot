@@ -85,6 +85,9 @@ class BotLogic():
         
         # get max minutes to wait till random join in minutes
         max_roll = self.MAX_ROLL_INTERVAL / 60
-        result =(self._calculate_roll_factor() * max_roll) 
+        result = int((self._calculate_roll_factor() * max_roll)) 
         #return (self._calculate_roll_factor() * max_roll)
-        self._cooldown = result
+        
+        self._cooldown = result * 60 # convert back to seconds
+        
+        return result
