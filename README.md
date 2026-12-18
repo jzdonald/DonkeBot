@@ -38,14 +38,20 @@
 	(limit to 180m)
 2. /maxInterval x [minutes] - Definiere Obergrenze für P3.1 
 ## Phase 3 - Randomize
-1. wenn cooldown abgelaufen
-	wähle zufällige Zahl zwischen 1 und maxInterval
-	warte ergebnis ab und führe "troll()" aus
+1. ~~wenn cooldown abgelaufen~~
+~~	wähle zufällige Zahl zwischen 1 und maxInterval~~
+~~	warte ergebnis ab und führe "troll()" aus ~~
+## Phase 4 - Bot unabhängig von commands joinen lassen
+- [Tasks tutorial verstehen](https://discordpy.readthedocs.io/en/stable/ext/tasks/index.html)
+- [voice_state_update-Funktion?](https://stackoverflow.com/questions/73611318/discord-py-invoking-command-with-no-context) 	
+- 
 
-## Phase 4 - Feinheiten
+## Phase 5 - Feinheiten
+### Dateien aufräumen und Funktionen auslagern (cogs & OOP)
 - lese ab wie lange der vc schon belegt ist, basierend darauf beeinflussen Join timeout 
-- Funktionen in cogs auslagern https://discordpy.readthedocs.io/en/stable/ext/commands/cogs.html
-## Phase 5 - Allgemeine Klasse RandomVCBot
+~~- Funktionen in cogs auslagern~~ https://discordpy.readthedocs.io/en/stable/ext/commands/cogs.html
+
+## Phase ?   - Allgemeine Klasse RandomVCBot
 - erstelle allgemeine RandomVCBot Klasse, die einen Bot beschreibt der basierend auf vorher definierten timeouts vc joined
 - ermögliche auch verwendung unterschiedlicher sounds die zufällig ausgewählt werden
 -> Brezhnev Sound Bot 
