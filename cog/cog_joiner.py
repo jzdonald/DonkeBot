@@ -4,7 +4,9 @@ import asyncio
 class COG_Joiner(commands.Cog):
     def __init__(self, bot):
         self.bot = bot
-    
+        self._last_mamber = None
+        self._members = {}
+        self._active_vc = None
     # you can start the task when the cog is loaded        
     async def cog_load(self):
         self.my_task.start()
@@ -15,7 +17,31 @@ class COG_Joiner(commands.Cog):
         
     @tasks.loop(seconds=30)    
     async def my_task(self):
+        if self._active_vc:
+            # there is an active vc atm
+            # join it
+            pass
+        # else do nothing
         pass
+    
+    # bot will focus on the most active channel
+    @commands.Cog.listener()
+    async def on_voice_state_update(self, member, before, after):
+        
+        if after.channel == None: # user left vc
+            # did the user leave our targeted vc?
+            if before.channel == self._active_vc: # TODO: what happens if both are none
+                # is it now empty?
+                if not before.channel.members:
+                    self._active_vc = None
+        elif after.channel and not before.channel: # user joined a vc
+            # user joined a vc
+            if self._active_vc == None:
+                self._active_vc = member.voice.channel
+        elif before.channel != after.channel: # user changed vc
+            # member changed channel
+            # check if one of those channels is now empty
+            pass
     @commands.command()
     async def donkey(self,ctx: commands.Context):
         # get the cog needed to join vc
@@ -41,7 +67,13 @@ class COG_Joiner(commands.Cog):
             await asyncio.sleep(1)
         await cog.disconnect(ctx)
 
-
+    @commands.command()
+    async def vc_info(self, ctx: commands.Context):
+        # give information about active voice channels
+        if self._active_vc:
+            return await ctx.send(f"Currently targeted voice channel is {self._active_vc} and has {len(self._active_vc.members)} members")
+        else:
+            return await ctx.send("There are currently no active voice channels on this server")
 async def setup(bot):
     #bot.add_command(super_command)    
     await bot.add_cog(COG_Joiner(bot))
