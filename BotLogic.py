@@ -43,7 +43,7 @@ class BotLogic():
     def changeCooldownInterval(self, minutes):
         self._cooldown = minutes * 60
     def getCooldown(self):
-        return self._cooldown * 60
+        return (self._cooldown * 60)
     def timeTillAllowed(self):
         # if current time - the time the bot joined is more or equal than _cooldown
         # return 0
@@ -80,6 +80,7 @@ class BotLogic():
         # pick random and return
         return random.choice(factors) 
         
+    # will return new time span the bot will join after
     def roll(self):
         
         # get max minutes to wait till random join in minutes
