@@ -30,6 +30,7 @@ class COG_Joiner(commands.Cog):
         
     @tasks.loop(minutes=5)    
     async def join_task(self):
+        # TODO: fix .donkey command working after bot joined task 
         if self._active_channel:
             self.bot.logger.info(f"COG_Joiner: join_task() - I will join {self._active_channel} now")
             await self._donkey()
