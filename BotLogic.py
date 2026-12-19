@@ -3,6 +3,7 @@ import discord
 from dotenv import load_dotenv
 import os
 from datetime import datetime
+from enum import Enum
 import time
 import random
 
@@ -10,6 +11,12 @@ class BotLogic():
     DEFAULT_TIMEOUT=5*60
     MAX_TIMEOUT=360*60 # max timeout of 6 hours
     MAX_ROLL_INTERVAL=180*60
+    
+    class JoinFrequency(int):
+        LOW = 5
+        MID = 10
+        HIGH = 20
+        VERY_HIGH=32
     # class to keep track of intervals and cooldowns regarding the bot
     
     # ---- private properties ----
@@ -26,6 +33,7 @@ class BotLogic():
 
         #super().__init__(command_prefix=self._command_prefix, intents=self._myIntents)
         self._cooldown = join_timeout
+        self._frequency = self.JoinFrequency.VERY_HIGH
     def isAllowed(self):
         # will check if the play timeout of the bot is over
         current_time = time.time()
@@ -67,18 +75,7 @@ class BotLogic():
         return datetime.fromtimestamp(epoch).strftime('%H hours %M minutes %S seconds')
         
     def _calculate_roll_factor(self):
-        # create three types of random factors to calculate amount of time till bot will join randomly
-        r_factor_mid_rare = 1/random.randrange(1,9)
-        r_factor_frequent = 1/random.randrange(1,17)
-        r_factor_very_rare = 1/random.randrange(1,3)
-        
-        # put factors into list with different weight
-        factors = (r_factor_mid_rare, r_factor_mid_rare, r_factor_mid_rare, r_factor_mid_rare, 
-                    r_factor_frequent, r_factor_frequent, r_factor_frequent, r_factor_frequent
-                    r_factor_very_rare)
-         
-        # pick random and return
-        return random.choice(factors) 
+        return 1/random.randrange(1,self._frequency) 
         
     # will return new time span the bot will join after
     def roll(self):
@@ -91,3 +88,10 @@ class BotLogic():
         self._cooldown = result * 60 # convert back to seconds 
         
         return result
+    def changeFrequency(self, f: JoinFrequency):
+        # Change Bot Join frequency to one of these three:
+        # frequent - (1/17)*MAX_ROLL_INTERVAL
+        # mid_rare - (1/9)*MAX_ROLL_INTERVAL
+        # very_rare - (1/4)*MAX_ROLL_INTERVAL
+        self._frequency = f
+        pass
