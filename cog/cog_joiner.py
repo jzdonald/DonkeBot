@@ -18,7 +18,7 @@ class COG_Joiner(commands.Cog):
         self.join_task.change_interval(minutes=self.bot.getCooldown())
         
         # start our task
-        self.join_task.start()
+        self.join_task.start() # TODO: Fix that this is run before the bot is logged into discord
     def changeTaskInterval(self, arg_minutes):
         self.join_task.change_interval(minutes=arg_minutes) # TODO maybe change this to be less spaghetti coded
     # you can stop the task when the cog is unloaded

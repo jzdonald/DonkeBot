@@ -3,12 +3,14 @@ import discord
 class COG_VC(commands.Cog):
     def __init__(self, bot):
         self.bot = bot
-            
+        self._voice = None
     @commands.command()
     async def connect(self, ctx: commands.Context):
         if ctx.author.voice is None:
             return await ctx.send("You are not connected to the voice channel!")
-        await ctx.author.voice.channel.connect()
+        if self._voice:
+            return await ctx.send("I am already connected to a voice channel")
+        self._voice = await ctx.author.voice.channel.connect()
         await ctx.send("Connected!")
     @commands.command()
     async def disconnect(self, ctx: commands.Context):
@@ -16,6 +18,7 @@ class COG_VC(commands.Cog):
             return await ctx.send("I am not connected to the voice channel!")
         await ctx.voice_client.disconnect()
         await ctx.send("Disconnected!")
+        self._voice = None
     @commands.command()
     async def play(self,ctx: commands.Context, file: str = commands.parameter(default="Monkebot_cut.wav", description="file name")):
         if ctx.voice_client is None:
@@ -31,13 +34,15 @@ class COG_VC(commands.Cog):
         await ctx.send(f"Playing `{file}` :musical_note:")
     
     # join a specific voice channel by its instance
+    
     async def connect_specific(self, vc: discord.VoiceClient):
         pass
     # disconnect from specific voice channel by its instance
+    @commands.command()
     async def disconnect_specific(self, vc: discord.VoiceClient):
-        pass
+        await self._voice.disconnect()
     # play a sound inside specific voice channel
-    async def play_specific(self, vc: discord.VoiceClient, file: str, volume: float):
+    async def play_specific(self, vc: discord.VoiceCleint, file: str, volume: float):
         pass
     
     
