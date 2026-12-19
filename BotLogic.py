@@ -74,7 +74,7 @@ class BotLogic():
         
         # put factors into list with different weight
         factors = (r_factor_mid_rare, r_factor_mid_rare, r_factor_mid_rare, r_factor_mid_rare, 
-                    r_factor_frequent, r_factor_frequent, r_factor_frequent
+                    r_factor_frequent, r_factor_frequent, r_factor_frequent, r_factor_frequent
                     r_factor_very_rare)
          
         # pick random and return
