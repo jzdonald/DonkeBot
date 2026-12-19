@@ -13,6 +13,7 @@ class COG_Joiner(commands.Cog):
         self._active_channel: discord.VoiceChannel = None 
         
         self._voice_client: discord.VoiceClient = None
+
     # you can start the task when the cog is loaded        
     async def cog_load(self):
         
@@ -36,7 +37,9 @@ class COG_Joiner(commands.Cog):
             self.bot.logger.info(f"COG_Joiner: join_task() - No active vc to join")
         
         # change interval for next bot join
+        
         self.bot.roll()
+        self.bot.logger.info(f"COG_JOINER: self.bot.roll() - Bot will join next in {self.bot.timeTillAllowed()} minutes")
     # bot will focus on the most active channel
     @commands.Cog.listener()
     async def on_voice_state_update(self, member, before, after):
@@ -63,15 +66,12 @@ class COG_Joiner(commands.Cog):
             if not self._voice_client:
                 # connect _active_channel
                 await self.connect_specific()
-                # play sound
-                await self.play_specific()
-                # leave
-                await self.disconnect_specific
-                
-            else:
-                await self.play_specific()
-                
-                await self.disconnect_specific() 
+            self.play_specific()
+            
+            # make sure to wait till the uh-uh is played to its end before leaving the channel
+            while self._voice_client.is_playing():
+                await asyncio.sleep(1)
+            await self.disconnect_specific() 
         
     
     @commands.command()
@@ -99,8 +99,8 @@ class COG_Joiner(commands.Cog):
             await asyncio.sleep(1)
         await cog.disconnect(ctx)
 
-    #@commands.command()
-    async def vc_info(self):#, ctx: commands.Context):
+    @commands.command()
+    async def vc_info(self,ctx):#, ctx: commands.Context):
         # give information about active voice channels
         if self._active_channel:
             return await ctx.send(f"Currently targeted voice channel is {self._active_channel} and has {len(self._active_channel.members)} member(s)")
@@ -110,6 +110,7 @@ class COG_Joiner(commands.Cog):
     # join a specific voice channel by its instance
     #@commands.command()
     async def connect_specific(self):#, ctx):
+        self.bot.logger.info(f"Joining voice channel {self._active_channel}")
         if not self._voice_client:
             self._voice_client = await self._active_channel.connect()
         
@@ -118,13 +119,14 @@ class COG_Joiner(commands.Cog):
     async def disconnect_specific(self):#, ctx):
         await self._voice_client.disconnect()
         self._voice_client = None
+        self.bot.logger.info(f"Leaving voice channel {self._active_channel}")
 
     # play a sound inside specific voice channel
     #@commands.command()
-    async def play_specific(self, file: str="Monkebot_cut.wav", vol: float = 1.2):
+    def play_specific(self, file: str="Monkebot_cut.wav", vol: float = 1.2):
         # check if we are connected to a voice channel atm?
         if not self._voice_client:
-            return await ctx.send("I am not connected to a voice channel!")
+            self.bot.logger.error("COG_JOINER: play_specific() I am not connected to a voice channel!")
         source = discord.PCMVolumeTransformer(
             discord.FFmpegPCMAudio(
                 f"./media/{file}",
@@ -132,7 +134,7 @@ class COG_Joiner(commands.Cog):
             ),
             volume=vol)
         self._voice_client.play(source)
-        await ctx.send(f"Playing `{file}` :musical_note:")
+        self.bot.logger.info(f"COG_JOINER played {file} with volume {vol}")
 async def setup(bot):
     #bot.add_command(super_command)    
     await bot.add_cog(COG_Joiner(bot))
