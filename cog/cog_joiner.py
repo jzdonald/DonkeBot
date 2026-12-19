@@ -85,6 +85,28 @@ class COG_Joiner(commands.Cog):
             return await ctx.send(f"Currently targeted voice channel is {self._active_vc} and has {len(self._active_vc.members)} member(s)")
         else:
             return await ctx.send("There are currently no active voice channels on this server")
+            
+        # join a specific voice channel by its instance
+    @commands.command()
+    async def connect_specific(self, vc: discord.VoiceClient):
+        await self._active_vc.connect()
+    # disconnect from specific voice channel by its instance
+    @commands.command()
+    async def disconnect_specific(self, vc: discord.VoiceClient):
+        await self._voice.disconnect()
+    # play a sound inside specific voice channel
+    @commands.command()
+    async def play_specific(self, file: str="Monkebot_cut.wav", vol: float = 1.2):
+        if self._voice is None:
+            return await ctx.send("I am not connected to a voice channel!")
+        source = discord.PCMVolumeTransformer(
+            discord.FFmpegPCMAudio(
+                f"./media/{file}",
+                executable="ffmpeg"
+            ),
+            volume=vol)
+        ctx.voice_client.play(source)
+        await ctx.send(f"Playing `{file}` :musical_note:")
 async def setup(bot):
     #bot.add_command(super_command)    
     await bot.add_cog(COG_Joiner(bot))
