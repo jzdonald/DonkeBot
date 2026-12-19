@@ -80,7 +80,7 @@ class COG_Joiner(commands.Cog):
         cog = self.bot.get_cog("COG_VC")
     
         if self.bot.isAllowed():
-            self.bot.updateTimestamp()
+
             await cog.connect(ctx)
         else:
             return await ctx.send(f"I'm on a timeout, I've got {self.bot.timeTillAllowed()} seconds left to wait until I can annoy people again :(")
@@ -98,6 +98,8 @@ class COG_Joiner(commands.Cog):
         while ctx.voice_client.is_playing():
             await asyncio.sleep(1)
         await cog.disconnect(ctx)
+        
+        self.bot.updateTimestamp()
 
     @commands.command()
     async def vc_info(self,ctx):#, ctx: commands.Context):
