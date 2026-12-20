@@ -7,6 +7,17 @@ from enum import Enum
 import time
 import random
 
+
+important:
+"""
+ completely change how this class tracks the bot interval and join timestamp
+ - remove time till allowed and replace it with getNextJoinTimestamp
+ - remove isAllowed() as it is not needed anymore
+ - create DonkeyBot update() function that will be run after each automatic join to vc insinde cog_joiner.join_task
+    - run setLastJoinTimestampNow inside there
+ -
+"""
+
 class BotLogic():
     DEFAULT_TIMEOUT=5*60
     MAX_TIMEOUT=360*60 # max timeout of 6 hours
@@ -26,44 +37,21 @@ class BotLogic():
     def __init__(self, join_timeout=DEFAULT_TIMEOUT):
         self._join_interval = join_timeout
         self._frequency = self.JoinFrequency.VERY_HIGH
-    def isAllowed(self):
-        # will check if the play timeout of the bot is over
-        current_time = time.time()
         
-        if ((current_time - self._last_bot_join) > self._join_interval):
-            # reset timer
-            #
-            #self._last_bot_join = 0
-            return True
-        else:
-            return False
+        # set this to current time of instantiation
+        self._last_bot_join = time.time()
     def setLastJoinTimestampNow(self):
         # will save the timestamp the bot last played an audio
         # will run every time bot plays audio
         self._last_bot_join = time.time()
+    def getNextJoinTimestamp(self):
+        # return the next time the bot will join based on calculation between current time, last join, and join_interval
+        pass
+        
     def setJoinInterval(self, minutes):
         self._join_interval = minutes * 60
     def getJoinInterval(self):
         return (self._join_interval * 60)
-    def timeTillAllowed(self):
-        # calculate passed time between current time and _last_bot_join
-        
-        # get current time
-        current_time = time.time()
-        
-        # calculate time difference between now and last bot join
-        d = self._calc_epoch_diff_to_minutes(current_time, self._last_bot_join)
-        
-        out = None
-        # if timedelta is higher than our interval
-        if d >= self._join_interval:
-            # bot is allowed to join again 
-            out = 0
-        else:
-            out = self._join_interval -  d 
-            
-        return self._epochToReadable(out)
-        
     # random join frequency calculation stuff
     def _calculate_roll_factor(self):
         return 1/random.randrange(1,self._frequency) 

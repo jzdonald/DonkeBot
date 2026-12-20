@@ -104,6 +104,11 @@ class DonkeyBot(commands.Bot, BotLogic):
         # update interval in cog_joiner join task
         cog_joiner.changeTaskInterval(arg_minutes)
         
+    def update(self):
+        # this will be run after each random join in cog_joiner
+        # TODO
+        # reroll the random bot join interval
+        # set last join timestamp to now
         
     
 def main() -> None:
