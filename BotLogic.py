@@ -21,8 +21,8 @@ class BotLogic():
     
     # ---- private properties ----
     # interval in seconds to join
-    _cooldown = 30
-    _last_timestamp = 0
+    _next_bot_join = 30
+    _last_bot_join = 0
     def __init__(self, join_timeout=DEFAULT_TIMEOUT):
         #self._myIntents = discord.Intents.default()
         #self._myIntents.message_content = True
@@ -32,41 +32,41 @@ class BotLogic():
         #self._token = os.getenv('DISCORD_TOKEN')
 
         #super().__init__(command_prefix=self._command_prefix, intents=self._myIntents)
-        self._cooldown = join_timeout
+        self._next_bot_join = join_timeout
         self._frequency = self.JoinFrequency.VERY_HIGH
     def isAllowed(self):
         # will check if the play timeout of the bot is over
         current_time = time.time()
         
-        if ((current_time - self._last_timestamp) > self._cooldown):
+        if ((current_time - self._last_bot_join) > self._next_bot_join):
             # reset timer
-            self._last_timestamp = 0
+            self._last_bot_join = 0
             return True
         else:
             return False
     def updateTimestamp(self):
         # will save the timestamp the bot last played an audio
         # will run every time bot plays audio
-        self._last_timestamp = time.time()
+        self._last_bot_join = time.time()
     def changeCooldownInterval(self, minutes):
-        self._cooldown = minutes * 60
+        self._next_bot_join = minutes * 60
     def getCooldown(self):
-        return (self._cooldown * 60)
+        return (self._next_bot_join * 60)
     def timeTillAllowed(self):
-        # if current time - the time the bot joined is more or equal than _cooldown
+        # if current time - the time the bot joined is more or equal than _next_bot_join
         # return 0
-        # else return (time.time() - self._last_timestamp) in human readable format
+        # else return (time.time() - self._last_bot_join) in human readable format
         
         # return timeout interval - [(last_timestamp bot joined vc) - (current_time)]
         current_time = time.time()
         
-        d = current_time - self._last_timestamp
+        d = current_time - self._last_bot_join
         out = None
-        if d >= self._cooldown:
+        if d >= self._next_bot_join:
             # bot is ready we dont need to calculate time left
             out = 0
         else:
-            out = self._cooldown -  d 
+            out = self._next_bot_join -  d 
             
         return self._epochToReadable(out)
     def _epochToReadable(self, epoch):
@@ -85,7 +85,7 @@ class BotLogic():
         result = int((self._calculate_roll_factor() * max_roll)) 
         #return (self._calculate_roll_factor() * max_roll)
         
-        self._cooldown = result * 60 # convert back to seconds 
+        self._next_bot_join = result * 60 # convert back to seconds 
         
         return result
     def changeFrequency(self, f: JoinFrequency):
