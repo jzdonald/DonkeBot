@@ -2,23 +2,24 @@ from discord.ext import commands
 import discord
 from dotenv import load_dotenv
 import os
-from datetime import datetime
+from datetime import datetime, timedelta
 from enum import Enum
 import time
 import random
 
 
-important:
 """
+important
  completely change how this class tracks the bot interval and join timestamp
  - remove time till allowed and replace it with getNextJoinTimestamp
- - remove isAllowed() as it is not needed anymore
  - create DonkeyBot update() function that will be run after each automatic join to vc insinde cog_joiner.join_task
     - run setLastJoinTimestampNow inside there
  -
 """
 
 class BotLogic():
+    TODO change internal variables to work with minutes in order for timedelta to work correctly and code being easier readable
+    
     DEFAULT_TIMEOUT=5*60
     MAX_TIMEOUT=360*60 # max timeout of 6 hours
     MAX_ROLL_INTERVAL=180*60
@@ -32,21 +33,21 @@ class BotLogic():
     
     # ---- private properties ----
     # interval in seconds to join
-    _join_interval = 30
+    _join_interval = 30 # TODO change to minutes
     _last_bot_join = 0
     def __init__(self, join_timeout=DEFAULT_TIMEOUT):
         self._join_interval = join_timeout
         self._frequency = self.JoinFrequency.VERY_HIGH
         
         # set this to current time of instantiation
-        self._last_bot_join = time.time()
+        self._last_bot_join = datetime.now()
     def setLastJoinTimestampNow(self):
         # will save the timestamp the bot last played an audio
         # will run every time bot plays audio
-        self._last_bot_join = time.time()
+        self._last_bot_join = datetime.now()
     def getNextJoinTimestamp(self):
         # return the next time the bot will join based on calculation between current time, last join, and join_interval
-        pass
+        return self._last_bot_join + timedelta(seconds=self._join_interval)
         
     def setJoinInterval(self, minutes):
         self._join_interval = minutes * 60

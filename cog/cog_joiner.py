@@ -36,14 +36,13 @@ class COG_Joiner(commands.Cog):
             
             await self._donkey()
             
-            # IMPORTANT - make bot instance remember the join
-            self.bot.setLastJoinTimestampNow()
+
         else:
             self.bot.logger.info(f"COG_Joiner: join_task() - No active vc to join")
         
         # change interval for next bot join
-        
-        self.bot.roll()
+        # IMPORTANT - remember join execution and reroll for next join
+        self.bot.update()    
         self.bot.logger.info(f"COG_JOINER: self.bot.roll() - Bot will join next in {self.bot.timeTillAllowed()} minutes")
     # bot will focus on the most active channel
     @commands.Cog.listener()

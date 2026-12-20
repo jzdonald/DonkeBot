@@ -25,8 +25,6 @@ class COG_Config(commands.Cog):
         self.bot.updateJoinInterval(result)
         
         return await ctx.send(f"Roll sucessfull, bot will join in {result} minutes ")
-        
-    
     @commands.command()
     async def changeFrequency(self, ctx: commands.Context,
                                     frequency: str = commands.parameter(default="VERY_HIGH", description="Choose between LOW, MID, HIGH, VERY_HIGH")):
@@ -42,8 +40,11 @@ class COG_Config(commands.Cog):
                 self.bot.changeFrequency(self.bot.JoinFrequency.VERY_HIGH)
         await ctx.send(f"I will now only join with {frequency} frequency")
     @commands.command()
-    async def getNextBotJoin(self, ctx: commands.Context):
-        return await ctx.send(f"I will join again in {self.bot.timeTillAllowed()}")
+    async def when(self, ctx: commands.Context):
+        return await ctx.send(f"I will join again at {self.bot.getNextJoinTimestamp()}")
+    @commands.command()
+    async def getJoinInterval(self, ctx: commands.Context):
+        return await ctx.send(f"{self.bot.getJoinInterval()} minutes")
 async def setup(bot):
     #bot.add_command(super_command)    
     await bot.add_cog(COG_Config(bot))
