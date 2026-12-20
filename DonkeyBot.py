@@ -86,7 +86,7 @@ class DonkeyBot(commands.Bot, BotLogic):
         cog_joiner = self.get_cog("COG_Joiner")
         
         # update interval in BotLogic Instance
-        self.changeCooldownInterval(arg_minutes)
+        self.setNextBotJoin(arg_minutes)
         
         # update interval in cog_joiner join task
         cog_joiner.changeTaskInterval(arg_minutes)

@@ -48,9 +48,9 @@ class BotLogic():
         # will save the timestamp the bot last played an audio
         # will run every time bot plays audio
         self._last_bot_join = time.time()
-    def changeCooldownInterval(self, minutes):
+    def setNextBotJoin(self, minutes):
         self._next_bot_join = minutes * 60
-    def getCooldown(self):
+    def getNextBotJoin(self):
         return (self._next_bot_join * 60)
     def timeTillAllowed(self):
         # if current time - the time the bot joined is more or equal than _next_bot_join
