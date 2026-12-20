@@ -21,51 +21,50 @@ class BotLogic():
     
     # ---- private properties ----
     # interval in seconds to join
-    _next_bot_join = 30
+    _join_interval = 30
     _last_bot_join = 0
     def __init__(self, join_timeout=DEFAULT_TIMEOUT):
-        self._next_bot_join = join_timeout
+        self._join_interval = join_timeout
         self._frequency = self.JoinFrequency.VERY_HIGH
     def isAllowed(self):
         # will check if the play timeout of the bot is over
         current_time = time.time()
         
-        if ((current_time - self._last_bot_join) > self._next_bot_join):
+        if ((current_time - self._last_bot_join) > self._join_interval):
             # reset timer
+            #
             #self._last_bot_join = 0
             return True
         else:
             return False
-    def updateTimestamp(self):
+    def setLastJoinTimestampNow(self):
         # will save the timestamp the bot last played an audio
         # will run every time bot plays audio
         self._last_bot_join = time.time()
-    def setNextBotJoin(self, minutes):
-        self._next_bot_join = minutes * 60
-    def getNextBotJoin(self):
-        return (self._next_bot_join * 60)
+    def setJoinInterval(self, minutes):
+        self._join_interval = minutes * 60
+    def getJoinInterval(self):
+        return (self._join_interval * 60)
     def timeTillAllowed(self):
-        # if current time - the time the bot joined is more or equal than _next_bot_join
-        # return 0
-        # else return (time.time() - self._last_bot_join) in human readable format
+        # calculate passed time between current time and _last_bot_join
         
-        # return timeout interval - [(last_timestamp bot joined vc) - (current_time)]
+        # get current time
         current_time = time.time()
         
-        d = current_time - self._last_bot_join
+        # calculate time difference between now and last bot join
+        d = self._calc_epoch_diff_to_minutes(current_time, self._last_bot_join)
+        
         out = None
-        if d >= self._next_bot_join:
-            # bot is ready we dont need to calculate time left
+        # if timedelta is higher than our interval
+        if d >= self._join_interval:
+            # bot is allowed to join again 
             out = 0
         else:
-            out = self._next_bot_join -  d 
+            out = self._join_interval -  d 
             
         return self._epochToReadable(out)
-    def _epochToReadable(self, epoch):
-        # converts epoch timestamp into human readable format
-        # TODO: fix that it always display one hour too much
-        return datetime.fromtimestamp(epoch).strftime('%H hours %M minutes %S seconds')
         
+    # random join frequency calculation stuff
     def _calculate_roll_factor(self):
         return 1/random.randrange(1,self._frequency) 
         
@@ -77,7 +76,7 @@ class BotLogic():
         result = int((self._calculate_roll_factor() * max_roll)) 
         #return (self._calculate_roll_factor() * max_roll)
         
-        self._next_bot_join = result * 60 # convert back to seconds 
+        self._join_interval = result * 60 # convert back to seconds 
         
         return result
     def changeFrequency(self, f: JoinFrequency):
@@ -87,3 +86,11 @@ class BotLogic():
         # very_rare - (1/4)*MAX_ROLL_INTERVAL
         self._frequency = f
         pass
+        
+    # format and helper functions
+    def _epochToReadable(self, epoch):
+        # converts epoch timestamp into human readable format
+        # TODO: fix that it always display one hour too much
+        return datetime.fromtimestamp(epoch).strftime('%H hours %M minutes %S seconds')
+    def _calc_epoch_diff_to_minutes(self, epoch_1, epoch_2):
+        return int(datetime.fromtimestamp(abs(epoch_1 - epoch_2)).strftime('%M'))

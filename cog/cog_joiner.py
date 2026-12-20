@@ -18,7 +18,7 @@ class COG_Joiner(commands.Cog):
     async def cog_load(self):
         
         # change task.loop interval to BotLogic _cooldown_interval
-        self.join_task.change_interval(minutes=self.bot.getNextBotJoin())
+        self.join_task.change_interval(minutes=self.bot.getJoinInterval())
         
         # start our task
         #self.join_task.start() # TODO: Fix that this is run before the bot is logged into discord
@@ -33,7 +33,11 @@ class COG_Joiner(commands.Cog):
         # TODO: fix .donkey command working after bot joined task 
         if self._active_channel:
             self.bot.logger.info(f"COG_Joiner: join_task() - I will join {self._active_channel} now")
+            
             await self._donkey()
+            
+            # IMPORTANT - make bot instance remember the join
+            self.bot.setLastJoinTimestampNow()
         else:
             self.bot.logger.info(f"COG_Joiner: join_task() - No active vc to join")
         

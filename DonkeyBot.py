@@ -63,7 +63,7 @@ class DonkeyBot(commands.Bot, BotLogic):
         # and join the most active voice channel in random intervals
         cog_joiner = self.get_cog("COG_Joiner")
         
-        next_join = self.getNextBotJoin()
+        next_join = self.getJoinInterval()
         
         cog_joiner.changeTaskInterval(next_join)
         
