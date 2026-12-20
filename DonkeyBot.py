@@ -46,6 +46,9 @@ class DonkeyBot(commands.Bot, BotLogic):
 
     async def on_ready(self) -> None:
         self.logger.info(f"Logged in as {self.user} ({self.user.id})")
+        
+        # start bot join task so that it will join automatically
+        self._start_auto_mode()
 
     async def setup_hook(self) -> None:
         self.client = aiohttp.ClientSession()
@@ -55,9 +58,17 @@ class DonkeyBot(commands.Bot, BotLogic):
             self.synced = not self.synced
             self.logger.info("Synced command tree")
         
-        # start tasks
+    def _start_auto_mode(self):
+        # Bot is set to auto mode meaning that it will monitor the server
+        # and join the most active voice channel in random intervals
+        cog_joiner = self.get_cog("COG_Joiner")
         
-
+        cog_joiner.changeTaskInterval(self.getNextBotJoin())
+        
+        cog_joiner.join_task.start()
+        
+        self.logger.info(f"Bot will now join most active voice channel in random intervals")
+    
     async def close(self) -> None:
         await super().close()
         await self.client.close()
