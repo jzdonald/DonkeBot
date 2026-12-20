@@ -63,12 +63,14 @@ class DonkeyBot(commands.Bot, BotLogic):
         # and join the most active voice channel in random intervals
         cog_joiner = self.get_cog("COG_Joiner")
         
-        cog_joiner.changeTaskInterval(self.getNextBotJoin())
+        next_join = self.getNextBotJoin()
         
-        cog_joiner.join_task.start()
+        cog_joiner.changeTaskInterval(next_join)
+        
+        #cog_joiner.join_task.start()
         
         self.logger.info(f"Bot will now join most active voice channel in random intervals")
-    
+        self.logger.info(f"Next join in {next_join}") 
     async def close(self) -> None:
         await super().close()
         await self.client.close()
