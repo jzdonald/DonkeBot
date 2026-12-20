@@ -24,7 +24,7 @@ class COG_Config(commands.Cog):
         result = self.bot.roll()
         self.bot.updateJoinInterval(result)
         
-        return await ctx.send(f"Roll sucessfull, bot will join in {self.bot.roll()} minutes ")
+        return await ctx.send(f"Roll sucessfull, bot will join in {result} minutes ")
         
     
     @commands.command()
