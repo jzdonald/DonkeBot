@@ -24,14 +24,6 @@ class BotLogic():
     _next_bot_join = 30
     _last_bot_join = 0
     def __init__(self, join_timeout=DEFAULT_TIMEOUT):
-        #self._myIntents = discord.Intents.default()
-        #self._myIntents.message_content = True
-        #self._command_prefix ="."
-        
-        #load_dotenv()
-        #self._token = os.getenv('DISCORD_TOKEN')
-
-        #super().__init__(command_prefix=self._command_prefix, intents=self._myIntents)
         self._next_bot_join = join_timeout
         self._frequency = self.JoinFrequency.VERY_HIGH
     def isAllowed(self):
