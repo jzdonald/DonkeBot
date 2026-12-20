@@ -1,5 +1,6 @@
 from discord.ext import commands
 import discord
+import asyncio
 class COG_VC(commands.Cog):
     def __init__(self, bot):
         self.bot = bot
@@ -53,7 +54,7 @@ class COG_VC(commands.Cog):
         
         while ctx.voice_client.is_playing():
             await asyncio.sleep(1)
-        await cog.disconnect(ctx)
+        await self.disconnect(ctx)
         
         self.bot.updateTimestamp()
 

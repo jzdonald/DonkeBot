@@ -18,7 +18,7 @@ class COG_Joiner(commands.Cog):
     async def cog_load(self):
         
         # change task.loop interval to BotLogic _cooldown_interval
-        self.join_task.change_interval(minutes=self.bot.getCooldown())
+        self.join_task.change_interval(minutes=self.bot.getNextBotJoin())
         
         # start our task
         self.join_task.start() # TODO: Fix that this is run before the bot is logged into discord
