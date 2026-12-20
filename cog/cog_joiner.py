@@ -75,32 +75,7 @@ class COG_Joiner(commands.Cog):
             await self.disconnect_specific() 
         
     
-    @commands.command()
-    async def donkey(self,ctx: commands.Context):
-        # get the cog needed to join vc
-        cog = self.bot.get_cog("COG_VC")
     
-        if self.bot.isAllowed():
-
-            await cog.connect(ctx)
-        else:
-            return await ctx.send(f"I'm on a timeout, I've got {self.bot.timeTillAllowed()} seconds left to wait until I can annoy people again :(")
-        
-        source = discord.PCMVolumeTransformer(
-            discord.FFmpegPCMAudio(
-                f"./media/Monkebot_cut.wav",
-                executable="ffmpeg"
-            ),
-            volume=1.3)
-            
-        await ctx.send(f"playing monkey sound ")
-        ctx.voice_client.play(source)
-        
-        while ctx.voice_client.is_playing():
-            await asyncio.sleep(1)
-        await cog.disconnect(ctx)
-        
-        self.bot.updateTimestamp()
 
     @commands.command()
     async def vc_info(self,ctx):#, ctx: commands.Context):
