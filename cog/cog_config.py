@@ -41,6 +41,9 @@ class COG_Config(commands.Cog):
             case "VERY_HIGH":
                 self.bot.changeFrequency(self.bot.JoinFrequency.VERY_HIGH)
         await ctx.send(f"I will now only join with {frequency} frequency")
+    @commands.command()
+    async def getNextBotJoin(self, ctx: commands.Context):
+        return await ct.send(f"I will join again in {self.bot.timeTillAllowed()}")
 async def setup(bot):
     #bot.add_command(super_command)    
     await bot.add_cog(COG_Config(bot))

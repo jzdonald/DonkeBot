@@ -32,7 +32,7 @@ class BotLogic():
         
         if ((current_time - self._last_bot_join) > self._next_bot_join):
             # reset timer
-            self._last_bot_join = 0
+            #self._last_bot_join = 0
             return True
         else:
             return False

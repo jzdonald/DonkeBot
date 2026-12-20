@@ -36,12 +36,8 @@ class COG_VC(commands.Cog):
     
     @commands.command()
     async def donkey(self,ctx: commands.Context):
-        if self.bot.isAllowed():
-            await self.connect(ctx)
-            # TODO: fix donkey not aborting when vc is empty and command called
-        else:
-            return await ctx.send(f"I'm on a timeout, I've got {self.bot.timeTillAllowed()} seconds left to wait until I can annoy people again :(")
-        
+
+        await self.connect(ctx)        
         source = discord.PCMVolumeTransformer(
             discord.FFmpegPCMAudio(
                 f"./media/Monkebot_cut.wav",
