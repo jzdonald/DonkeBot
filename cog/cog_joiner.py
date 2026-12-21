@@ -40,7 +40,7 @@ class COG_Joiner(commands.Cog):
         
         self.setJoinInterval(self.bot.roll())
         
-        self.bot.logger.info(f"COG_JOINER: self.bot.roll() - Bot will join next at {self.getNextJoin()}")
+        self.bot.logger.info(f"COG_JOINER: self.bot.roll() - Bot will join next at {self.getNextJoin()}") 
     @join_task.before_loop
     async def before_join_task(self):
         pass

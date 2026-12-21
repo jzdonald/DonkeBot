@@ -17,6 +17,7 @@ class COG_Config(commands.Cog):
             cog_joiner = self.bot.get_cog("COG_Joiner")
             
             cog_joiner.setJoinInterval(value)
+            # TODO add log msg to setCooldown
             return await ctx.send(f"Bot cooldown interval set to {value}")
         else:
             return await ctx.send(f"{value} is not a valid value for the bot cooldown. Value must be greater than 0 and smaller or equal to 360 Minutes")

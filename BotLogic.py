@@ -43,6 +43,9 @@ class BotLogic():
         # very_rare - (1/4)*MAX_ROLL_INTERVAL
         self._frequency = f
         pass
+    def randomizeFrequency(self):
+        # also randomize the frequency so the bot join becomes less predictable
+        pass
     # format and helper functions
     def _epochToReadable(self, epoch):
         # converts epoch timestamp into human readable format
