@@ -21,6 +21,8 @@ class COG_Config(commands.Cog):
     async def reroll(self, ctx: commands.Context):
         """Change when bot joins next"""
         # roll using bot logic
+        
+        # TODO move this to DonkeyBot
         result = self.bot.roll()
         self.bot.updateJoinInterval(result)
         
