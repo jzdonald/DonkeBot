@@ -41,7 +41,11 @@ class COG_Config(commands.Cog):
         await ctx.send(f"I will now only join with {frequency} frequency")
     @commands.command()
     async def when(self, ctx: commands.Context):
-        return await ctx.send(f"I will join again at {self.bot.getNextJoinTimestamp()}")
+        # get cog_joiner and get datetime object for next task iteration 
+        cog_joiner = self.bot.get_cog("COG_JOINER")
+        next_join = cog_joiner.join_task.next_iteration
+        
+        return await ctx.send(f"I will join again at {next_join}")
     @commands.command()
     async def getJoinInterval(self, ctx: commands.Context):
         return await ctx.send(f"{self.bot.getJoinInterval()} minutes")
