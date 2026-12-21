@@ -48,9 +48,15 @@
 - cog: keep track of which users are in voice channels, only let bot join automatically 
 ## Phase 5 - Feinheiten
 ### Dateien aufräumen und Funktionen auslagern (cogs & OOP)
-- lese ab wie lange der vc schon belegt ist, basierend darauf beeinflussen Join timeout 
+~~- lese ab wie lange der vc schon belegt ist, basierend darauf beeinflussen Join timeout ~~
 ~~- Funktionen in cogs auslagern~~ https://discordpy.readthedocs.io/en/stable/ext/commands/cogs.html
-
+- Zufallsgenerator für cooldown muss unvorhersehbarer werden:
+        return 1/random.randrange(1,self._frequency) 
+        class JoinFrequency(int):
+            LOW = 5  wird zu 1 bis 5
+            MID = 10 wird zu 5bis 10 
+            HIGH = 20 wird zu 10 bis 20 
+            VERY_HIGH=32wird zu 20 bis 32
 ## Phase ?   - Allgemeine Klasse RandomVCBot
 - erstelle allgemeine RandomVCBot Klasse, die einen Bot beschreibt der basierend auf vorher definierten timeouts vc joined
 - ermögliche auch verwendung unterschiedlicher sounds die zufällig ausgewählt werden

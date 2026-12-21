@@ -6,8 +6,6 @@ class COG_Config(commands.Cog):
         self.bot = bot
     @commands.command()
     async def setCooldown(self,ctx: commands.Context, cooldown_val:str): # TODO: change this to more fitting name e.g. setNextJoin
-        # TODO: fix bot joining indefinetely if you set cooldown_Val to 1
-
         try:
             value = int(cooldown_val)
         except ValueError:
