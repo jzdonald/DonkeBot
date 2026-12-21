@@ -19,11 +19,8 @@ class COG_Joiner(commands.Cog):
         
         # change task.loop interval to BotLogic _cooldown_interval
         self.join_task.change_interval(minutes=self.bot.getJoinInterval())
-        
-        # start our task
-        #self.join_task.start() # TODO: Fix that this is run before the bot is logged into discord
     def changeTaskInterval(self, arg_minutes):
-        self.join_task.change_interval(minutes=arg_minutes) # TODO maybe change this to be less spaghetti coded
+        self.join_task.change_interval(minutes=arg_minutes)
     # you can stop the task when the cog is unloaded
     async def cog_unload(self):
         self.join_task.stop()
@@ -34,14 +31,11 @@ class COG_Joiner(commands.Cog):
         pass
     @tasks.loop(minutes=5)    
     async def join_task(self):
-        # TODO: fix .donkey command working after bot joined task 
         if self._active_channel:
             self.bot.logger.info(f"COG_Joiner: join_task() - I will join {self._active_channel} now")
             await self._donkey()
         else:
             self.bot.logger.info(f"COG_Joiner: join_task() - No active vc to join")
-        
-        
     @join_task.after_loop
     async def after_join_task(self):
         # IMPORTANT - update bot
@@ -79,13 +73,9 @@ class COG_Joiner(commands.Cog):
             while self._voice_client.is_playing():
                 await asyncio.sleep(1)
             await self.disconnect_specific() 
-        
-    
-    
-
-    @commands.command()
+    @commands.command() # TODO: add help
     async def vc_info(self,ctx):#, ctx: commands.Context):
-        # give information about active voice channels
+        """get vc bot will join next"""
         if self._active_channel:
             return await ctx.send(f"Currently targeted voice channel is {self._active_channel} and has {len(self._active_channel.members)} member(s)")
         else:
