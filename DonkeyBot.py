@@ -63,14 +63,16 @@ class DonkeyBot(commands.Bot, BotLogic):
         # and join the most active voice channel in random intervals
         cog_joiner = self.get_cog("COG_Joiner")
         
-        next_join = self.getJoinInterval()
+        join_interval = self.getJoinInterval()
         
-        cog_joiner.changeTaskInterval(next_join)
+        cog_joiner.changeTaskInterval(join_interval)
         
-        #cog_joiner.join_task.start()
+        cog_joiner.join_task.start()
         
         self.logger.info(f"AUTO MODE ON: Bot will now join most active voice channel in random intervals")
-        self.logger.info(f"Next join in {next_join}") 
+        self.logger.info(f"\tInterval set to {join_interval}") 
+        
+        
     async def close(self) -> None:
         await super().close()
         await self.client.close()
@@ -91,27 +93,6 @@ class DonkeyBot(commands.Bot, BotLogic):
     @property
     def uptime(self) -> datetime.timedelta:
         return datetime.datetime.utcnow() - self._uptime
-        
-        
-        
-    # Methods that interface different cogs
-    def updateJoinInterval(self, arg_minutes): 
-        cog_joiner = self.get_cog("COG_Joiner")
-        
-        # update interval in BotLogic Instance
-        self.setJoinInterval(arg_minutes)
-        
-        # update interval in cog_joiner join task
-        cog_joiner.changeTaskInterval(arg_minutes)
-        
-    def update(self):
-        # this will be run after each random join in cog_joiner
-        # TODO
-        # reroll the random bot join interval
-        self.roll()
-        # set last join timestamp to now
-        self.setLastJoinTimestampNow()
-        
     
 def main() -> None:
     logging.basicConfig(level=logging.INFO, format="[%(asctime)s] %(levelname)s: %(message)s")

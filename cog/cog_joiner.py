@@ -26,9 +26,7 @@ class COG_Joiner(commands.Cog):
         self.join_task.stop()
         
         
-    @join_task.before_loop
-    async def before_join_task(self):
-        pass
+    
     @tasks.loop(minutes=5)    
     async def join_task(self):
         if self._active_channel:
@@ -36,11 +34,28 @@ class COG_Joiner(commands.Cog):
             await self._donkey()
         else:
             self.bot.logger.info(f"COG_Joiner: join_task() - No active vc to join")
+            
+            
+        # IMPORTANT - update bot so he will join in random amount of minutes next time
+        
+        self.setJoinInterval(self.bot.roll())
+        
+        self.bot.logger.info(f"COG_JOINER: self.bot.roll() - Bot will join next at {self.getNextJoin()}")
+    @join_task.before_loop
+    async def before_join_task(self):
+        pass
     @join_task.after_loop
     async def after_join_task(self):
-        # IMPORTANT - update bot
-        self.bot.update()    
-        self.bot.logger.info(f"COG_JOINER: self.bot.roll() - Bot will join next in {self.bot.timeTillAllowed()} minutes")
+        # IMPORTANT - update bot so he will join in random amount of minutes next time
+        
+        #self.join_task.change_interval(self.bot.roll())
+        
+        #self.bot.logger.info(f"COG_JOINER: self.bot.roll() - Bot will join next at {self.join_task.next_iteration}")
+        pass
+    def setJoinInterval(self, arg_minutes):
+        self.join_task.change_interval(minutes=arg_minutes)
+    def getNextJoin(self):
+        return self.join_task.next_iteration
     # bot will focus on the most active channel
     @commands.Cog.listener()
     async def on_voice_state_update(self, member, before, after):
@@ -81,22 +96,17 @@ class COG_Joiner(commands.Cog):
         else:
             return await ctx.send("There are currently no active voice channels on this server")
             
-    # join a specific voice channel by its instance
-    #@commands.command()
+            
+    def canJoin(self):
+        return True if self._active_channel else False
     async def connect_specific(self):#, ctx):
         self.bot.logger.info(f"Joining voice channel {self._active_channel}")
         if not self._voice_client:
             self._voice_client = await self._active_channel.connect()
-        
-    # disconnect from specific voice channel by its instance
-    #@commands.command()
     async def disconnect_specific(self):#, ctx):
         await self._voice_client.disconnect()
         self._voice_client = None
         self.bot.logger.info(f"Leaving voice channel {self._active_channel}")
-
-    # play a sound inside specific voice channel
-    #@commands.command()
     def play_specific(self, file: str="Monkebot_cut.wav", vol: float = 1.2):
         # check if we are connected to a voice channel atm?
         if not self._voice_client:

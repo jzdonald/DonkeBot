@@ -13,7 +13,10 @@ class COG_Config(commands.Cog):
         except ValueError:
             return await ctx.send(f"Invalid input!")
         if (value > 0) and (value <= self.bot.MAX_TIMEOUT):
-            self.bot.updateJoinInterval(value)
+            # get cog_joiner and change next iteration
+            cog_joiner = self.bot.get_cog("COG_Joiner")
+            
+            cog_joiner.setJoinInterval(value)
             return await ctx.send(f"Bot cooldown interval set to {value}")
         else:
             return await ctx.send(f"{value} is not a valid value for the bot cooldown. Value must be greater than 0 and smaller or equal to 360 Minutes")
@@ -24,7 +27,9 @@ class COG_Config(commands.Cog):
         
         # TODO move this to DonkeyBot
         result = self.bot.roll()
-        self.bot.updateJoinInterval(result)
+        cog_joiner = self.bot.get_cog("COG_Joiner")
+        cog_joiner.setJoinInterval(result)
+        
         
         return await ctx.send(f"Roll sucessfull, bot will join in {result} minutes ")
     @commands.command()
@@ -44,10 +49,13 @@ class COG_Config(commands.Cog):
     @commands.command()
     async def when(self, ctx: commands.Context):
         # get cog_joiner and get datetime object for next task iteration 
-        cog_joiner = self.bot.get_cog("COG_JOINER")
-        next_join = cog_joiner.join_task.next_iteration
+        cog_joiner = self.bot.get_cog("COG_Joiner")
+        next_join = cog_joiner.getNextJoin()
         
-        return await ctx.send(f"I will join again at {next_join}")
+        no_active_msg = "\nThough there are currently no active voice channels :(" if not cog_joiner.canJoin() else ""
+        
+        
+        return await ctx.send(f"I will join again at {next_join} {no_active_msg}")
     @commands.command()
     async def getJoinInterval(self, ctx: commands.Context):
         return await ctx.send(f"{self.bot.getJoinInterval()} minutes")
