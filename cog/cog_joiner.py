@@ -28,20 +28,23 @@ class COG_Joiner(commands.Cog):
     async def cog_unload(self):
         self.join_task.stop()
         
+        
+    @join_task.before_loop
+    async def before_join_task(self):
+        pass
     @tasks.loop(minutes=5)    
     async def join_task(self):
         # TODO: fix .donkey command working after bot joined task 
         if self._active_channel:
             self.bot.logger.info(f"COG_Joiner: join_task() - I will join {self._active_channel} now")
-            
             await self._donkey()
-            
-
         else:
             self.bot.logger.info(f"COG_Joiner: join_task() - No active vc to join")
         
-        # change interval for next bot join
-        # IMPORTANT - remember join execution and reroll for next join
+        
+    @join_task.after_loop
+    async def after_join_task(self):
+        # IMPORTANT - update bot
         self.bot.update()    
         self.bot.logger.info(f"COG_JOINER: self.bot.roll() - Bot will join next in {self.bot.timeTillAllowed()} minutes")
     # bot will focus on the most active channel
