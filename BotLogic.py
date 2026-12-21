@@ -34,7 +34,7 @@ class BotLogic():
         result = int((self._calculate_roll_factor() * max_roll)) 
         
         self._join_interval = result 
-        
+        # TODO: debug roll function, as it isnt all too random (mostly 12 minutes on HIGH Frequency)
         return self._join_interval
     def changeFrequency(self, f: JoinFrequency):
         # Change Bot Join frequency to one of these three:
@@ -50,8 +50,6 @@ class BotLogic():
         return datetime.fromtimestamp(epoch).strftime('%H hours %M minutes %S seconds')
     def _calc_epoch_diff_to_minutes(self, epoch_1, epoch_2):
         return int(datetime.fromtimestamp(abs(epoch_1 - epoch_2)).strftime('%M'))
-        
        # random join frequency calculation stuff
     def _calculate_roll_factor(self):
         return 1/random.randrange(1,self._frequency) 
-        
