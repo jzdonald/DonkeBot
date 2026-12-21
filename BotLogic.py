@@ -20,21 +20,16 @@ important
 class BotLogic():
     TODO change internal variables to work with minutes in order for timedelta to work correctly and code being easier readable
     
-    DEFAULT_TIMEOUT=5*60
-    MAX_TIMEOUT=360*60 # max timeout of 6 hours
-    MAX_ROLL_INTERVAL=180*60
+    DEFAULT_TIMEOUT=5
+    MAX_TIMEOUT=360 # max timeout of 6 hours
+    MAX_ROLL_INTERVAL=180
     
     class JoinFrequency(int):
         LOW = 5
         MID = 10
         HIGH = 20
         VERY_HIGH=32
-    # class to keep track of intervals and cooldowns regarding the bot
-    
-    # ---- private properties ----
-    # interval in seconds to join
-    _join_interval = 30 # TODO change to minutes
-    _last_bot_join = 0
+        
     def __init__(self, join_timeout=DEFAULT_TIMEOUT):
         self._join_interval = join_timeout
         self._frequency = self.JoinFrequency.VERY_HIGH
@@ -50,9 +45,9 @@ class BotLogic():
         return self._last_bot_join + timedelta(seconds=self._join_interval)
         
     def setJoinInterval(self, minutes):
-        self._join_interval = minutes * 60
+        self._join_interval = minutes
     def getJoinInterval(self):
-        return (self._join_interval * 60)
+        return (self._join_interval)
     # random join frequency calculation stuff
     def _calculate_roll_factor(self):
         return 1/random.randrange(1,self._frequency) 
@@ -61,11 +56,10 @@ class BotLogic():
     def roll(self):
         
         # get max minutes to wait till random join in minutes
-        max_roll = self.MAX_ROLL_INTERVAL / 60
+        max_roll = self.MAX_ROLL_INTERVAL
         result = int((self._calculate_roll_factor() * max_roll)) 
-        #return (self._calculate_roll_factor() * max_roll)
         
-        self._join_interval = result * 60 # convert back to seconds 
+        self._join_interval = result 
         
         return result
     def changeFrequency(self, f: JoinFrequency):
