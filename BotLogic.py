@@ -17,6 +17,7 @@ class BotLogic():
         MID = 10
         HIGH = 20
         VERY_HIGH=32
+        ALL = (LOW, MID, HIGH, VERY_HIGH)
         
     def __init__(self, join_timeout=DEFAULT_TIMEOUT):
         self._join_interval = join_timeout
@@ -55,4 +56,13 @@ class BotLogic():
         return int(datetime.fromtimestamp(abs(epoch_1 - epoch_2)).strftime('%M'))
        # random join frequency calculation stuff
     def _calculate_roll_factor(self):
-        return 1/random.randrange(1,self._frequency) 
+        factors = [_ for _ in self.JoinFrequency.ALL]
+        
+        # choose how much probability for user chosen frequency will increase
+        how_much = random.randrange(1,4)
+        
+        for _ in range(0,how_much):
+            # get user chosen frequency and add it to factors so the probability of it being chosen increases
+            factors.append(self._frequency) 
+        
+        return 1/random.randrange(1,random.choice(factors)) 
