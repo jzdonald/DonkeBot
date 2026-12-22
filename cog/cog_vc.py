@@ -36,7 +36,7 @@ class COG_VC(commands.Cog):
     
     @commands.command()
     async def donkey(self,ctx: commands.Context):
-
+        """let bot join the channel you in"""
         await self.connect(ctx)        
         source = discord.PCMVolumeTransformer(
             discord.FFmpegPCMAudio(
@@ -51,8 +51,6 @@ class COG_VC(commands.Cog):
         while ctx.voice_client.is_playing():
             await asyncio.sleep(1)
         await self.disconnect(ctx)
-        
-        self.bot.updateTimestamp()
 
     
     
