@@ -55,7 +55,7 @@ class COG_Joiner(commands.Cog):
     def setJoinInterval(self, arg_minutes):
         self.join_task.change_interval(minutes=arg_minutes)
     def getNextJoin(self):
-        return self.join_task.next_iteration
+        return self.join_task.next_iteration # TODO wrong timezone
     # bot will focus on the most active channel
     @commands.Cog.listener()
     async def on_voice_state_update(self, member, before, after):
