@@ -1,12 +1,13 @@
 from discord.ext import commands
 import discord
 import asyncio
-class COG_VC(commands.Cog):
+class Debug(commands.Cog):
     def __init__(self, bot):
         self.bot = bot
         self._voice = None
     @commands.command()
     async def connect(self, ctx: commands.Context):
+        """let bot join your vc"""
         if ctx.author.voice is None:
             return await ctx.send("You are not connected to the voice channel!")
         if self._voice:
@@ -15,25 +16,12 @@ class COG_VC(commands.Cog):
         await ctx.send("Connected!")
     @commands.command()
     async def disconnect(self, ctx: commands.Context):
+        """let bot disconnect from vc you're in"""
         if ctx.voice_client is None:
             return await ctx.send("I am not connected to the voice channel!")
         await ctx.voice_client.disconnect()
         await ctx.send("Disconnected!")
         self._voice = None
-    @commands.command()
-    async def play(self,ctx: commands.Context, file: str = commands.parameter(default="Monkebot_cut.wav", description="file name")):
-        if ctx.voice_client is None:
-            return await ctx.send("I am not connected to the voice channel!")
-
-        source = discord.PCMVolumeTransformer(
-            discord.FFmpegPCMAudio(
-                f"./media/{file}",
-                executable="ffmpeg"
-            ),
-            volume=1.0)
-        ctx.voice_client.play(source)
-        await ctx.send(f"Playing `{file}` :musical_note:")
-    
     @commands.command()
     async def donkey(self,ctx: commands.Context):
         """let bot join the channel you in"""
@@ -56,7 +44,7 @@ class COG_VC(commands.Cog):
     
 async def setup(bot):
     #bot.add_command(super_command)    
-    await bot.add_cog(COG_VC(bot))
+    await bot.add_cog(Debug(bot))
 
 
 
