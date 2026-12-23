@@ -93,14 +93,8 @@ class COG_Joiner(commands.Cog):
     def canJoin(self):
         return True if self._active_channel else False
         
-    @commands.command()
-    async def vc_info(self,ctx):
-        """get vc bot will join next"""
-        if self._active_channel:
-            return await ctx.send(f"Currently targeted voice channel is {self._active_channel} and has {len(self._active_channel.members)} member(s)")
-        else:
-            return await ctx.send("There are currently no active voice channels on this server")
-
+    def getActiveChannel(self):
+        return self._active_channel
     async def connect_specific(self):#, ctx):
         self.bot.logger.info(f"Joining voice channel {self._active_channel}")
         if not self._voice_client:

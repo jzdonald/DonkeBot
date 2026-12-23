@@ -1,6 +1,6 @@
 from discord.ext import commands
 import discord
-class COG_Greetings(commands.Cog):
+class Greetings(commands.Cog):
     def __init__(self, bot):
         self.bot = bot
         self._last_member = None
@@ -23,6 +23,6 @@ class COG_Greetings(commands.Cog):
         
 async def setup(bot):
     #bot.add_command(super_command)    
-    await bot.add_cog(COG_Greetings(bot))
+    await bot.add_cog(Greetings(bot))
 
 

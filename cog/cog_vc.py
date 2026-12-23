@@ -40,7 +40,18 @@ class Debug(commands.Cog):
             await asyncio.sleep(1)
         await self.disconnect(ctx)
 
-    
+    @commands.command()
+    async def vc_info(self,ctx):
+        """get vc bot will join next"""
+        cog_joiner = self.bot.get_cog("COG_Joiner")
+        
+        active_channel = cog_joiner.getActiveChannel()
+        
+        if active_channel:
+            return await ctx.send(f"Currently targeted voice channel is {active_channel} and has {len(active_channel.members)} member(s)")
+        else:
+            return await ctx.send("There are currently no active voice channels on this server.\n Maybe leave and rejoin voice channel to reset")
+
     
 async def setup(bot):
     #bot.add_command(super_command)    

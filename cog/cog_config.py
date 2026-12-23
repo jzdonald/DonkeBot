@@ -1,7 +1,7 @@
 from discord.ext import commands
 import discord
 MAX_TIMEOUT=360
-class COG_Config(commands.Cog):
+class Config(commands.Cog):
     def __init__(self, bot):
         self.bot = bot
     @commands.command()
@@ -57,8 +57,10 @@ class COG_Config(commands.Cog):
         
         
         return await ctx.send(f"I will join again at {next_join} {no_active_msg}")
+    
+    
 async def setup(bot):
     #bot.add_command(super_command)    
-    await bot.add_cog(COG_Config(bot))
+    await bot.add_cog(Config(bot))
 
 
