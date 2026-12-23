@@ -50,6 +50,7 @@
 ### Dateien aufräumen und Funktionen auslagern (cogs & OOP)
 ~~- lese ab wie lange der vc schon belegt ist, basierend darauf beeinflussen Join timeout ~~
 ~~- Funktionen in cogs auslagern~~ https://discordpy.readthedocs.io/en/stable/ext/commands/cogs.html
+- fix bot joining indefinetely when hitting reroll
 - fix timezone in .when command being wrong
 - create makefile or sth equivalent and add requirements.txt with list of needed packages with right versions e.g. davey
 - Zufallsgenerator für cooldown muss unvorhersehbarer werden:
