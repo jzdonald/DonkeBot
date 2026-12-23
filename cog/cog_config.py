@@ -6,6 +6,7 @@ class COG_Config(commands.Cog):
         self.bot = bot
     @commands.command()
     async def setCooldown(self,ctx: commands.Context, cooldown_val:str): # TODO: change this to more fitting name e.g. setNextJoin
+        """ Set minutes till next bot join 1-360"""
         try:
             value = int(cooldown_val)
         except ValueError:
@@ -21,7 +22,7 @@ class COG_Config(commands.Cog):
             return await ctx.send(f"{value} is not a valid value for the bot cooldown. Value must be greater than 0 and smaller or equal to 360 Minutes")
     @commands.command()
     async def reroll(self, ctx: commands.Context):
-        """Change when bot joins next"""
+        """randomize when bot joins next"""
         # roll using bot logic
         
         # TODO move this to DonkeyBot
@@ -47,6 +48,7 @@ class COG_Config(commands.Cog):
         await ctx.send(f"I will now only join with {frequency} frequency")
     @commands.command()
     async def when(self, ctx: commands.Context):
+        """Get time when bot joins next"""
         # get cog_joiner and get datetime object for next task iteration 
         cog_joiner = self.bot.get_cog("COG_Joiner")
         next_join = cog_joiner.getNextJoin()
@@ -55,9 +57,6 @@ class COG_Config(commands.Cog):
         
         
         return await ctx.send(f"I will join again at {next_join} {no_active_msg}")
-    @commands.command()
-    async def getJoinInterval(self, ctx: commands.Context):
-        return await ctx.send(f"{self.bot.getJoinInterval()} minutes")
 async def setup(bot):
     #bot.add_command(super_command)    
     await bot.add_cog(COG_Config(bot))
