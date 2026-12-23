@@ -23,8 +23,6 @@ class Config(commands.Cog):
     @commands.command()
     async def reroll(self, ctx: commands.Context):
         """randomize when bot joins next"""
-        # roll using bot logic
-        
         # TODO move this to DonkeyBot
         result = self.bot.roll()
         cog_joiner = self.bot.get_cog("COG_Joiner")
