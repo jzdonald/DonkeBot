@@ -93,7 +93,7 @@ class COG_Joiner(commands.Cog):
     def canJoin(self):
         return True if self._active_channel else False
         
-   @commands.command()
+    @commands.command()
     async def vc_info(self,ctx):
         """get vc bot will join next"""
         if self._active_channel:
