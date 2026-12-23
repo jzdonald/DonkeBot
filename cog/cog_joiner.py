@@ -7,8 +7,6 @@ class COG_Joiner(commands.Cog):
         self._last_mamber = None
         self._members = {}
         
-        
-        
         #TODO: change to list and track multiple voice_channels
         self._active_channel: discord.VoiceChannel = None 
         
@@ -16,16 +14,13 @@ class COG_Joiner(commands.Cog):
 
     # you can start the task when the cog is loaded        
     async def cog_load(self):
-        
         # change task.loop interval to BotLogic _cooldown_interval
         self.join_task.change_interval(minutes=self.bot.getJoinInterval())
-    def changeTaskInterval(self, arg_minutes):
-        self.join_task.change_interval(minutes=arg_minutes)
-    # you can stop the task when the cog is unloaded
+        
+
     async def cog_unload(self):
         self.join_task.stop()
-        
-        
+    
     
     @tasks.loop(minutes=5)    
     async def join_task(self):
@@ -41,21 +36,25 @@ class COG_Joiner(commands.Cog):
         self.setJoinInterval(self.bot.roll())
         
         self.bot.logger.info(f"COG_JOINER: self.bot.roll() - Bot will join next at {self.getNextJoin()}") 
+        
     @join_task.before_loop
     async def before_join_task(self):
         pass
+        
     @join_task.after_loop
     async def after_join_task(self):
-        # IMPORTANT - update bot so he will join in random amount of minutes next time
-        
-        #self.join_task.change_interval(self.bot.roll())
-        
-        #self.bot.logger.info(f"COG_JOINER: self.bot.roll() - Bot will join next at {self.join_task.next_iteration}")
         pass
+        
+    
+    def changeTaskInterval(self, arg_minutes):
+        self.join_task.change_interval(minutes=arg_minutes)
+        
     def setJoinInterval(self, arg_minutes):
         self.join_task.change_interval(minutes=arg_minutes)
+        
     def getNextJoin(self):
         return self.join_task.next_iteration # TODO wrong timezone
+        
     # bot will focus on the most active channel
     @commands.Cog.listener()
     async def on_voice_state_update(self, member, before, after):
@@ -75,6 +74,7 @@ class COG_Joiner(commands.Cog):
             # member changed channel
             # check if one of those channels is now empty
             pass
+            
     async def _donkey(self):
         # check if we have an active voice channel with people in it on this server
         if self._active_channel:
@@ -88,17 +88,19 @@ class COG_Joiner(commands.Cog):
             while self._voice_client.is_playing():
                 await asyncio.sleep(1)
             await self.disconnect_specific() 
-    @commands.command() # TODO: add help
-    async def vc_info(self,ctx):#, ctx: commands.Context):
+ 
+            
+    def canJoin(self):
+        return True if self._active_channel else False
+        
+   @commands.command()
+    async def vc_info(self,ctx):
         """get vc bot will join next"""
         if self._active_channel:
             return await ctx.send(f"Currently targeted voice channel is {self._active_channel} and has {len(self._active_channel.members)} member(s)")
         else:
             return await ctx.send("There are currently no active voice channels on this server")
-            
-            
-    def canJoin(self):
-        return True if self._active_channel else False
+
     async def connect_specific(self):#, ctx):
         self.bot.logger.info(f"Joining voice channel {self._active_channel}")
         if not self._voice_client:
