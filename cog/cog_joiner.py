@@ -53,7 +53,7 @@ class COG_Joiner(commands.Cog):
         self.join_task.change_interval(minutes=arg_minutes)
         
     def getNextJoin(self):
-        return self.join_task.next_iteration # TODO wrong timezone
+        return self.join_task.next_iteration.astimezone() 
         
     # bot will focus on the most active channel
     @commands.Cog.listener()
