@@ -51,15 +51,15 @@
 ~~- lese ab wie lange der vc schon belegt ist, basierend darauf beeinflussen Join timeout ~~
 ~~- Funktionen in cogs auslagern~~ https://discordpy.readthedocs.io/en/stable/ext/commands/cogs.html
 - fix bot joining indefinetely when hitting reroll
-- fix timezone in .when command being wrong
+~~- fix timezone in .when command being wrong ~~
 - create makefile or sth equivalent and add requirements.txt with list of needed packages with right versions e.g. davey
-- Zufallsgenerator für cooldown muss unvorhersehbarer werden:
-        return 1/random.randrange(1,self._frequency) 
-        class JoinFrequency(int):
-            LOW = 5  wird zu 1 bis 5
-            MID = 10 wird zu 5bis 10 
-            HIGH = 20 wird zu 10 bis 20 
-            VERY_HIGH=32wird zu 20 bis 32
+~~ - Zufallsgenerator für cooldown muss unvorhersehbarer werden: ~~
+       ~~ return 1/random.randrange(1,self._frequency) ~~
+       ~~ class JoinFrequency(int):~~
+           ~~ LOW = 5  wird zu 1 bis 5~~
+           ~~ MID = 10 wird zu 5bis 10 ~~
+           ~~ HIGH = 20 wird zu 10 bis 20 ~~
+           ~~ VERY_HIGH=32wird zu 20 bis 32~~
 - pause automatic mode when there are no active voice channels atm
 - change to list and track multiple voice_channels, try to track multiple active voice channels not only one?
 - add startup commands for DonkeyBot.py e.g. audio file path, ffmpeg file path
