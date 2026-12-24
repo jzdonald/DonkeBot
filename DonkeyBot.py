@@ -4,7 +4,7 @@ import logging
 import os
 import traceback
 import typing
-
+import time
 import aiohttp
 import discord
 from discord.ext import commands
@@ -27,8 +27,8 @@ class DonkeyBot(commands.Bot, BotLogic):
         self.ext_dir = ext_dir
         self.synced = False
 
-        # create bot logic object to track time and calculate moment bot will join 
-        self._logic = BotLogic()
+    def getTz(self):
+        return time.tzname[1] if time.localtime().tm_isdst else time.tzname[0]        
     async def _load_extensions(self) -> None:
         if not os.path.isdir(self.ext_dir):
             self.logger.error(f"Extension directory {self.ext_dir} does not exist.")
