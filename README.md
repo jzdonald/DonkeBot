@@ -1,11 +1,23 @@
 # How to install
 1. clone repository ′git clone ...′
-2. create .venv ′′
-3. get discord.py module ′′
-4. download ffmpeg https://ffmpeg.org/download.html
-5. create .env with discord token ′echo DISCORD_TOKEN=\"YOUR_TOKEN\" > .env′
-6. add ′print(message.guild.id)′ to ′on_message′, run bot once, let someone type a message into a channel the bot is on, and then save the guild_id that is pasted into the terminal the bot process runs in, inside .env as GUILD_ID=YOUR_GUILD_ID
-7. run bot with `python3 main.py`
+2. cd into repo
+3. Setup venv
+    python -m venv ./venv
+    source venv/bin/activate
+3. Install [discord.py modules](https://discordpy.readthedocs.io/en/latest/intro.html)
+    python3 -m pip install -U discord.py[voice]
+4. Install needed packages on your system
+    libffi
+    libnacl
+    python3-dev
+Example for fedora: 
+    sudo dnf install libffi libnacl python3-dev
+Example for debian distros:
+    sudo apt-get install libffi libnacl python3-dev
+5. download and install ffmpeg https://ffmpeg.org/download.html
+6. make sure it's in the system PATH
+7. set DISCORD_TOKEN=YOUR_TOKEN inside .env.example; also rename .env.example to .env
+7. run bot with `python3 DonkeyBot.py`
 8. You can get the original MonkeBot sound from https://www.youtube.com/watch?v=MCnNvcozNGI
 
 
