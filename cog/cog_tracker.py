@@ -19,7 +19,10 @@ class Tracker(commands.Cog):
         if not self._guild_exists(guild_id):
             # add guild to _active_channels and return
             self._active_channels[guild_id]=[]
-            return
+            if self._channel_joined(before, after):
+                # add after to dict
+            if self._channel_switched(before, after):
+                # check before, and after channel
         else:
             # server is already tracked so now proceed
             if self._channel_left(before, after):
