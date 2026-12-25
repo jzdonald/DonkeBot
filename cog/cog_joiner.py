@@ -11,7 +11,9 @@ class COG_Joiner(commands.Cog):
         self._active_channel: discord.VoiceChannel = None 
         
         self._voice_client: discord.VoiceClient = None
-
+        
+        
+        self._mute = False
     # you can start the task when the cog is loaded        
     async def cog_load(self):
         # change task.loop interval to BotLogic _cooldown_interval
@@ -24,6 +26,10 @@ class COG_Joiner(commands.Cog):
     
     @tasks.loop(minutes=5)    
     async def join_task(self):
+        
+        if self._mute:
+            self.bot.logger.info(f"COG_Joiner: cannot join channel, im muted")
+            return
         if self._active_channel:
             self.bot.logger.info(f"COG_Joiner: join_task() - I will join {self._active_channel} now")
             await self._donkey()
@@ -95,6 +101,12 @@ class COG_Joiner(commands.Cog):
         
     def getActiveChannel(self):
         return self._active_channel
+    
+    
+    def toggleMute(self):
+        self._mute = not self._mute
+        status = "Bot is muted" if self._mute else "Bot is unmuted"
+        self.bot.logger.info(status)
     async def connect_specific(self):#, ctx):
         self.bot.logger.info(f"Joining voice channel {self._active_channel}")
         if not self._voice_client:
@@ -115,6 +127,8 @@ class COG_Joiner(commands.Cog):
             volume=vol)
         self._voice_client.play(source)
         self.bot.logger.info(f"COG_JOINER played {file} with volume {vol}")
+        
+    
 async def setup(bot):
     #bot.add_command(super_command)    
     await bot.add_cog(COG_Joiner(bot))

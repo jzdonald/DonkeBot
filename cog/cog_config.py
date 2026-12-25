@@ -58,7 +58,11 @@ class Config(commands.Cog):
         
         return await ctx.send(f"I will join again at {next_join} {no_active_msg}")
     
-    
+    @commands.command()
+    async def mute(self, ctx: commands.Context):
+        """ Mute bot till you type this command again """
+        cog_joiner = self.bot.get_cog("COG_Joiner")
+        cog_joiner.toggleMute()
 async def setup(bot):
     #bot.add_command(super_command)    
     await bot.add_cog(Config(bot))
