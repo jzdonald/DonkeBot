@@ -62,7 +62,8 @@ class Config(commands.Cog):
     async def mute(self, ctx: commands.Context):
         """ Mute bot till you type this command again """
         cog_joiner = self.bot.get_cog("COG_Joiner")
-        cog_joiner.toggleMute()
+        status= cog_joiner.toggleMute()
+        return await ctx.send(status)
 async def setup(bot):
     #bot.add_command(super_command)    
     await bot.add_cog(Config(bot))

@@ -107,6 +107,7 @@ class COG_Joiner(commands.Cog):
         self._mute = not self._mute
         status = "Bot is muted" if self._mute else "Bot is unmuted"
         self.bot.logger.info(status)
+        return status
     async def connect_specific(self):#, ctx):
         self.bot.logger.info(f"Joining voice channel {self._active_channel}")
         if not self._voice_client:
