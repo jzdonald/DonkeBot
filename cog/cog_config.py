@@ -43,6 +43,8 @@ class Config(commands.Cog):
                 self.bot.changeFrequency(self.bot.JoinFrequency.HIGH)
             case "VERY_HIGH":
                 self.bot.changeFrequency(self.bot.JoinFrequency.VERY_HIGH)
+            case _:
+                return await ctx.send("Wrong frequency, please select LOW, MID, HIGH or VERY_HIGH")
         await ctx.send(f"I will now only join with {frequency} frequency")
     @commands.command()
     async def when(self, ctx: commands.Context):
