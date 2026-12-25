@@ -20,7 +20,28 @@ Example for debian distros:
 7. run bot with `python3 DonkeyBot.py`
 8. You can get the original MonkeBot sound from https://www.youtube.com/watch?v=MCnNvcozNGI
 
+# Troubleshooting
+## Audio playback
+- if the bot can join a channel and has voice activity ( green ring around bot icon ) but there is no sound, you may have discord.py and davey packages that are buggy
+- try to downgrade these packages and see if it works then
+- these work on my system 
+    davey            0.1.7
+    discord.py       2.7.1
+- you can downgrade with these commands
+    pip install --force-reinstall -v "davey==0.1.7"
+    pip install --force-reinstall -v "discord.py==2.7.1"
 
+# Credit
+## Discord.py tutorial websites
+- https://discordpy.readthedocs.io
+- https://fallendeity.github.io/discord.py-masterclass/
+## Media
+- [Monkey sound cut from yt video](https://www.youtube.com/watch?v=MCnNvcozNGI)
+
+## else
+- [Inspired by Monkebot](https://top.gg/de/bot/771124545544781824) which is made by "[Parmesan Linguine](https://top.gg/de/user/3598135412402094080)"
+## use of AI
+- duck.ai was used to understand the mechanics of discord.py better
 
 # TODO and problems
 - https://realpython.com/python-async-features/#writing-python-async-code-from-the-ground-up
