@@ -6,9 +6,10 @@
 	python -m venv ./venv
 	```
 <br>
-	```
+
 	source venv/bin/activate
-	```
+
+
 <br>
 3. Install [discord.py modules](https://discordpy.readthedocs.io/en/latest/intro.html)
 	```
