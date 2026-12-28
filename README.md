@@ -5,35 +5,44 @@
 	```
 	python -m venv ./venv
 	```
-
+<br>
 	```
 	source venv/bin/activate
 	```
+<br>
 3. Install [discord.py modules](https://discordpy.readthedocs.io/en/latest/intro.html)
 	```
 	python3 -m pip install -U discord.py[voice]
 	```
+<br>
 4. Install needed packages on your system
     libffi
     libnacl
     python3-dev
+<br>
 Example for fedora: 
 	```
 	sudo dnf install libffi libnacl python3-dev
 	```
+<br>
 Example for debian distros:
 	```
 	sudo apt-get install libffi libnacl python3-dev
 	```
+<br>
 5. download and install ffmpeg https://ffmpeg.org/download.html
+<br>
 6. make sure it's in the system PATH
+<br>
 7. set DISCORD_TOKEN=YOUR_TOKEN inside .env.example; also rename .env.example to .env
-7. run bot with 
+<br>
+8. run bot with 
 	```
 	python3 DonkeyBot.py
 	```
-8. You can get the original MonkeBot sound from https://www.youtube.com/watch?v=MCnNvcozNGI
-
+<br>
+9. You can get the original MonkeBot sound from https://www.youtube.com/watch?v=MCnNvcozNGI
+<br>
 # Troubleshooting
 ## Audio playback
 - if the bot can join a channel and has voice activity ( green ring around bot icon ) but there is no sound, you may have discord.py and davey packages that are buggy
