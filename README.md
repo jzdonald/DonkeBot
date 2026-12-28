@@ -21,11 +21,15 @@
     python3-dev
 <br>
 Example for fedora: 
+<br>
+
 	```
 	sudo dnf install libffi libnacl python3-dev
 	```
 <br>
 Example for debian distros:
+<br>
+
 	```
 	sudo apt-get install libffi libnacl python3-dev
 	```
