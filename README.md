@@ -43,6 +43,9 @@ Example for debian distros:
 <br>
 9. You can get the original MonkeBot sound from https://www.youtube.com/watch?v=MCnNvcozNGI
 <br>
+
+# Note
+- bot only works for one server at a time atm, may fix this in the future
 # Troubleshooting
 ## Audio playback
 - if the bot can join a channel and has voice activity ( green ring around bot icon ) but there is no sound, you may have discord.py and davey packages that are buggy
